@@ -257,16 +257,20 @@ a{text-underline-offset:3px}
 /* Налаштування — у config.js. Для перевірки іншої черги без правок: ?r=kyiv&q=GPV3.1 (лише графік, без даних будинку). */
 const QS = new URLSearchParams(location.search);
 const C = Object.assign({ title: "Світло", group: "", provider: "", region: "", groupKey: "", dataUrl: "", sensorNote: "датчик у будинку",
-  emergencyName: "", emergencyUrl: "", notify: "", chatUrl: "", chatName: "Чат будинку в Telegram", tz: "Europe/Kyiv" }, window.SVITLO || {});
+  emergencyName: "", emergencyUrl: "", emergencyApi: "", notify: "", chatUrl: "", chatName: "Чат будинку в Telegram", tz: "Europe/Kyiv" }, window.SVITLO || {});
+const R0 = C.region; // регіон, для якого налаштовано канал екстрених (Аварійка)
 const TRY = /^[\w-]+$/.test(QS.get("r") || "") || /^[\w.]+$/.test(QS.get("q") || "");
 if (TRY) {
   if (/^[\w-]+$/.test(QS.get("r") || "")) C.region = QS.get("r");
   if (/^[\w.]+$/.test(QS.get("q") || "")) { C.groupKey = QS.get("q"); C.group = C.groupKey.replace(/^GPV/, ""); }
-  C.dataUrl = ""; C.provider = ""; C.emergencyName = ""; C.emergencyUrl = ""; C.chatUrl = "";
+  C.dataUrl = ""; C.provider = ""; C.chatUrl = "";
+  if (C.region !== R0) { C.emergencyName = ""; C.emergencyUrl = ""; C.emergencyApi = ""; } // канал екстрених — лише для свого регіону
 }
 const DATA_LOCAL = QS.get("data"); // лише для тесту: локальний *.json того ж сайту
 const DATA_URL = DATA_LOCAL && /^[\w.-]+\.json$/.test(DATA_LOCAL) ? DATA_LOCAL : C.dataUrl;
 const HAS_HOME = !!DATA_URL;
+// екстрені з каналу через Worker (крон читає Telegram) — працює й без домашнього сервера; див. README → «Аварійка»
+const AV_API = /^https:\/\/[\w.-]+\/avariika$/.test(C.emergencyApi) && /^\d{1,2}\.\d$/.test(C.group) ? `${C.emergencyApi}?g=${C.group}` : "";
 const OD_URL = C.region && C.groupKey ? `https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/${encodeURIComponent(C.region)}.json` : "";
 const CACHE = "svitlo-data-v1";
 const TZ = C.tz;
@@ -330,12 +334,32 @@ async function load(manual) {
     } else if (!D) D = { v: 1 };
     // графік прямо з outage-data-ua — якщо дім його не надіслав (або сторінка без даних будинку)
     if (OD_URL && !(D.grafik && D.grafik.ok) && (manual || Date.now() - odAt > 5 * 60000)) await loadOD();
+    if (AV_API && (manual || Date.now() - avAt > 2 * 60000)) await loadAV();
   } catch (e) {
     if (manual) $("upd").textContent = "Немає звʼязку";
   } finally {
     btn.classList.remove("spin");
     render();
   }
+}
+
+/* ---------- екстрені з Worker: { ok, checked, do, mozhlyve_podovzhennia, post_time, ne_diie, … } ---------- */
+let AVW = null, avAt = 0;
+async function loadAV() {
+  avAt = Date.now();
+  try {
+    const r = await fetch(AV_API);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (d && d.ok) AVW = d;
+  } catch (e) {}
+}
+/* Аварійка: з даних будинку, поки вони свіжі; інакше — з Worker (якщо він перевіряв канал за останні 30 хв) */
+function avar() {
+  const homeOk = HAS_HOME && D && D.generated && nowS() - D.generated < 20 * 60;
+  if (homeOk && D.avariika) return D.avariika;
+  if (AVW && ts(AVW.checked) && nowS() - ts(AVW.checked) < 30 * 60) return AVW;
+  return (D && D.avariika) || null;
 }
 
 /* ---------- графік з відкритих даних github.com/Baskerville42/outage-data-ua ----------
@@ -447,7 +471,7 @@ function hero(now) {
   const h1 = $("h1"), hp = $("hp");
   const ty = { p: "за графіком", e: "екстрене", n: "екстрене" }[D.typ] || "";
   const pl = planned(), cur = pl.find((x) => x.s <= now && x.e > now), nxt = pl.find((x) => x.s > now);
-  const av = ts(D.avariika && D.avariika.do);
+  const A = avar(), av = ts(A && A.do);
   const nx = ts(D.nastupne) || (nxt ? nxt.s : null), vk = ts(D.vkliuchennia) || (cur ? cur.e : nxt ? nxt.e : null);
   const t0 = kMid(kp(now).y, kp(now).m, kp(now).d);
   let todaySec = 0;
@@ -456,9 +480,16 @@ function hero(now) {
   const when = (t) => { const a = kp(t), b = kp(now); const dd = Math.round((kMid(a.y, a.m, a.d) - kMid(b.y, b.m, b.d)) / 86400); return `${dd === 0 ? "сьогодні" : dd === 1 ? "завтра" : dm(t)} о ${hm(t)}`; };
   if (!hasSensor()) { // лише графік, без датчика
     const g = gf();
+    const as = ts(A && A.post_time);
+    if (av && av > now && (!as || as <= now)) { // канал пише про екстрені для черги — це не факт про конкретний будинок
+      h1.className = "off"; h1.textContent = "Екстрені відключення";
+      hp.textContent = `За «${C.emergencyName || "Аварійка"}» для черги ${C.group} — орієнтовно до ${hm(av)}${A.mozhlyve_podovzhennia ? " (можливе подовження)" : ""}. Це дані каналу, а не датчика в будинку.`;
+      return;
+    }
+    const nd = A && A.ne_diie ? ` За «${C.emergencyName || "Аварійка"}» графік зараз не діє — можливі екстрені відключення.` : "";
     if (!g.ok) { h1.className = ""; h1.textContent = "Немає даних графіка"; hp.textContent = g.noGroup ? `Черги ${C.groupKey} немає у файлі регіону «${C.region}».` : "Не вдалося завантажити графік. Спробуйте оновити."; return; }
-    if (cur) { h1.className = "off"; h1.textContent = "За графіком зараз відключення"; hp.textContent = `Світло має зʼявитися ${when(cur.e)}.${nxt ? ` Наступне відключення — ${when(nxt.s)}, до ${hm(nxt.e)}.` : ""}`; }
-    else { h1.className = ""; h1.textContent = "За графіком світло є"; hp.textContent = nxt ? `Наступне відключення — ${when(nxt.s)}, до ${hm(nxt.e)}.` : "Найближчим часом відключень за графіком немає."; }
+    if (cur) { h1.className = "off"; h1.textContent = "За графіком зараз відключення"; hp.textContent = `Світло має зʼявитися ${when(cur.e)}.${nxt ? ` Наступне відключення — ${when(nxt.s)}, до ${hm(nxt.e)}.` : ""}${nd}`; }
+    else { h1.className = ""; h1.textContent = "За графіком світло є"; hp.textContent = (nxt ? `Наступне відключення — ${when(nxt.s)}, до ${hm(nxt.e)}.` : "Найближчим часом відключень за графіком немає.") + nd; }
     return;
   }
   if (D.svitlo === "unknown" || D.svitlo === "unavailable") {
@@ -467,7 +498,7 @@ function hero(now) {
   if (off) {
     h1.className = "off"; h1.textContent = `Світла немає ${dur(now - D.pochatok)}`;
     let s = `Зникло о ${hm(D.pochatok)}${dm(D.pochatok) !== dm(now) ? ` (${dm(D.pochatok)})` : ""}${ty ? `, відключення ${ty}` : ""}.`;
-    if (av && av > now) s += ` За «${C.emergencyName || "Аварійка"}» — до ${hm(av)}${D.avariika.mozhlyve_podovzhennia ? " (можливе подовження)" : ""}.`;
+    if (av && av > now) s += ` За «${C.emergencyName || "Аварійка"}» — до ${hm(av)}${A.mozhlyve_podovzhennia ? " (можливе подовження)" : ""}.`;
     else if (vk && vk > now) s += ` За графіком включення ${when(vk)}.`;
     const vr = ts(D.vruchnu); // орієнтовний час із повідомлень в інших чатах (вписує власник датчика)
     if (vr) s += vr > now ? ` За повідомленнями — орієнтовно до ${hm(vr)}.` : ` За повідомленнями мали включити о ${hm(vr)}.`;
@@ -505,9 +536,13 @@ function sched(now) {
     list = g.noGroup ? `Черги ${C.groupKey} немає у даних регіону` : schedDay && (g.tomorrow_status === "waiting_for_schedule" || !g.tomorrow || !g.tomorrow.length) ? "Графік на завтра ще не оприлюднено" : "Немає даних графіка";
   }
   // екстрене зараз: від зникнення світла до часу з Аварійки
-  const av = ts(D.avariika && D.avariika.do);
+  const A = avar(), av = ts(A && A.do), as = ts(A && A.post_time);
   let avTxt = "";
-  if (!schedDay && D.svitlo === "off" && D.pochatok > 0) {
+  if (!schedDay && !hasSensor() && av && av > now && (!as || as <= now)) { // без датчика: від поста в каналі до «до HH:MM»
+    const a = Math.max(0, ((as || now) - t0) / 60), b = Math.min(1440, (av - t0) / 60);
+    if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(b - a)}"></i>`;
+    avTxt = `Екстрені до ${hm(av)}`;
+  } else if (!schedDay && D.svitlo === "off" && D.pochatok > 0) {
     const vr = ts(D.vruchnu), until = av && av > now ? av : vr && vr > now ? vr : now;
     const a = Math.max(0, (D.pochatok - t0) / 60), b = Math.min(1440, (until - t0) / 60);
     if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(b - a)}"></i>`;
@@ -954,7 +989,7 @@ function footLink(url, note, click) {
     a.append(C.chatName || "Чат будинку в Telegram");
     footLink(C.chatUrl, "чат будинку: новини й обговорення", "chat");
   }
-  if (HAS_HOME && C.emergencyName && TG_RE.test(C.emergencyUrl)) footLink(C.emergencyUrl, `канал «${C.emergencyName}», звідки беремо орієнтовний час включення при екстрених відключеннях`, "avariika");
+  if ((HAS_HOME || AV_API) && C.emergencyName && TG_RE.test(C.emergencyUrl)) footLink(C.emergencyUrl, `канал «${C.emergencyName}», звідки беремо орієнтовний час включення при екстрених відключеннях`, "avariika");
 })();
 if (HAS_HOME && !DATA_LOCAL) try { const c = JSON.parse(localStorage.getItem(CACHE)); if (c && c.v === 1) { D = c; render(); } } catch (e) {}
 $("author").onclick = () => tclick("contact");

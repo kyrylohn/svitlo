@@ -16,6 +16,9 @@ window.SVITLO = {
   // Екстрені відключення (необов'язково; лише якщо ваш exporter заповнює поле avariika)
   emergencyName: "Дніпро Аварійка",
   emergencyUrl: "https://t.me/dniproavariyka",      // посилання на канал (унизу сторінки й біля «Екстрені до …»)
+  // Екстрені напряму з каналу через Worker (worker/, крон кожні 3 хв) — показуються й тоді, коли домашній сервер не на звʼязку.
+  // Працює і для інших черг Дніпра: ?r=dnipro&q=GPV16.1. "" — вимкнено (лише з exporter).
+  emergencyApi: "https://svitlo-notify.kyrylohn.workers.dev/avariika",
 
   // Чат будинку в Telegram (посилання під статусом і внизу сторінки). "" — не показувати.
   chatUrl: "https://t.me/pisarz22_22a",

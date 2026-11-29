@@ -3,6 +3,14 @@ main = "src/index.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
 
+# Аварійка: крон читає t.me/s/dniproavariyka, пости — у KV (див. README → «Аварійка»)
+[triggers]
+crons = ["*/3 * * * *"]
+
+[[kv_namespaces]]
+binding = "SVITLO_KV"
+id = "f41243774b9947a2bb89564b8d8e11f7"
+
 [vars]
 ALLOWED_ORIGINS = "https://kyrylohn.github.io"
 

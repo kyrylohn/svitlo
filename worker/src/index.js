@@ -4,11 +4,15 @@
  *
  * POST /visit  { visit }              -> { ok, ref }  нове повідомлення про відкриття сторінки
  * POST /update { ref, visit, activity }               дописує в нього, що людина робила (sendBeacon, text/plain)
+ * GET  /avariika?g=17.1                -> екстрені з каналу «Дніпро Аварійка» для черги (публічно, CORS *)
+ *      Канал читає крон (кожні 3 хв) і зберігає пости за 36 год у KV — сторінка не залежить від домашнього сервера.
  *
  * Що НЕ збираємо: IP, точну адресу, ім'я. Лише: новий / повторний (випадковий id у браузері), пристрій і браузер,
  * місто й провайдер (з Cloudflare), звідки прийшли, скільки була на сторінці і що натискала.
  * Боти й прев'ю посилань (Telegram, Viber…) пропускаються. Свої пристрої — ?me=1 на сторінці.
  */
+
+import { CHANNEL, postsFromHtml, evaluate, isoKyiv } from './avariika.js';
 
 const BOT_UA = /bot|crawl|spider|slurp|headless|preview|facebookexternalhit|embedly|curl|wget|python|go-http|java\/|monitor|lighthouse|telegram|viber|whatsapp/i;
 
@@ -144,15 +148,75 @@ async function handleUpdate(request, env, cors) {
   return json({ ok: !!res.ok }, 200, cors);
 }
 
+/* ---------- Аварійка: крон читає канал, GET /avariika віддає стан для черги ---------- */
+const AV_KEY = 'avariika';
+const AV_KEEP_H = 36, AV_KEEP_N = 200; // скільки постів пам'ятаємо (екстрені «до 17:14» тримаються годинами)
+const AV_HEARTBEAT = 15 * 60e3; // без змін у каналі пишемо в KV не частіше (ліміт безкоштовного KV — 1000 записів на добу)
+const AV_STALE = 10 * 60e3; // якщо крон давно не писав — запит сам перечитує канал
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
+
+async function fetchChannel(before) {
+  const res = await fetch(`https://t.me/s/${CHANNEL}${before ? `?before=${before}` : ''}`, { headers: { 'User-Agent': UA, 'Accept-Language': 'uk' } });
+  if (!res.ok) throw new Error(`t.me HTTP ${res.status}`);
+  return postsFromHtml(await res.text());
+}
+
+async function refreshAvariika(env) {
+  const st = (await env.SVITLO_KV.get(AV_KEY, 'json')) || { posts: {}, checked: 0 };
+  const known = st.posts || {};
+  const fresh = await fetchChannel();
+  const ids = () => Object.keys(fresh).map(Number);
+  if (!ids().length) { console.error('avariika: 0 posts on page, keeping old data'); return st; }
+  // дірка між збереженим і свіжим → догортаємо назад (до 3 сторінок)
+  const knownMax = Math.max(0, ...Object.keys(known).map(Number));
+  for (let i = 0; i < 3 && knownMax && Math.min(...ids()) > knownMax + 1; i++) {
+    const older = await fetchChannel(Math.min(...ids()));
+    if (!Object.keys(older).length) break;
+    for (const [k, v] of Object.entries(older)) if (!fresh[k]) fresh[k] = v;
+  }
+  const now = Date.now();
+  const merged = { ...known, ...fresh };
+  const keep = Object.keys(merged).map(Number).filter((k) => merged[k].ts > now - AV_KEEP_H * 3600e3).sort((a, b) => a - b).slice(-AV_KEEP_N);
+  const posts = Object.fromEntries(keep.map((k) => [k, merged[k]]));
+  const changed = JSON.stringify(posts) !== JSON.stringify(known);
+  const next = { posts, checked: now };
+  if (changed || now - (st.checked || 0) > AV_HEARTBEAT) await env.SVITLO_KV.put(AV_KEY, JSON.stringify(next));
+  return next;
+}
+
+async function handleAvariika(request, env, ctx) {
+  const pub = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' };
+  const g = new URL(request.url).searchParams.get('g') || '';
+  if (!/^\d{1,2}\.\d$/.test(g)) return json({ ok: false, error: 'bad_group', hint: '?g=17.1' }, 400, pub);
+  const cache = caches.default, key = new Request(`https://svitlo-notify.cache/avariika?g=${g}`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  let st = await env.SVITLO_KV.get(AV_KEY, 'json');
+  if (!st || Date.now() - (st.checked || 0) > AV_STALE) {
+    try { st = await refreshAvariika(env); } catch (e) { console.error('avariika refresh', e.message); }
+  }
+  if (!st) return json({ ok: false, error: 'no_data' }, 503, pub);
+  const res = json({ ok: true, source: `t.me/${CHANNEL}`, checked: isoKyiv(st.checked), ...evaluate(st.posts, Date.now(), g) }, 200, pub);
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/avariika') {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET', 'Access-Control-Max-Age': '86400' } });
+      if (request.method === 'GET') return handleAvariika(request, env, ctx);
+    }
     const cors = corsHeaders(request.headers.get('Origin') || '', env);
     if (!cors) return new Response('Forbidden', { status: 403 });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, cors);
-    const { pathname } = new URL(request.url);
     if (pathname === '/visit') return handleVisit(request, env, cors);
     if (pathname === '/update') return handleUpdate(request, env, cors);
     return json({ ok: false, error: 'not_found' }, 404, cors);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshAvariika(env).then((st) => console.log('avariika: posts', Object.keys(st.posts || {}).length)).catch((e) => console.error('avariika cron', e.message)));
   }
 };
