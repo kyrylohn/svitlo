@@ -1,5 +1,15 @@
 # Світло · група 17.1
 
+<p align="center"><img src="docs/cover.jpg" alt="Світло: чи є світло зараз, графік і статистика відключень" width="100%"></p>
+
+<p align="center">
+  <a href="https://svitlo.deusops.net"><img src="https://img.shields.io/badge/%D1%81%D1%82%D0%BE%D1%80%D1%96%D0%BD%D0%BA%D0%B0-svitlo.deusops.net-f0a33a" alt="Сторінка"></a>
+  <img src="https://img.shields.io/badge/GitHub%20Pages-static-222?logo=github" alt="GitHub Pages">
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
+  <img src="https://img.shields.io/badge/%D0%B7%D0%B1%D1%96%D1%80%D0%BA%D0%B0-%D0%BD%D0%B5%20%D0%BF%D0%BE%D1%82%D1%80%D1%96%D0%B1%D0%BD%D0%B0-5fd0b0" alt="Без збірки">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
+</p>
+
 Невелика сторінка для мешканців будинку: **чи є світло зараз**, графік відключень на сьогодні й завтра і статистика відключень (7 / 30 днів / весь час, смуги по днях, журнал).
 
 - Наша сторінка: https://kyrylohn.github.io/svitlo/ (коротко — svitlo.deusops.net), ДТЕК Дніпровські електромережі, група 17.1.
