@@ -10,6 +10,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
 </p>
 
+> **In English.** A live status page for the residents of my building in Dnipro: is there power right now, today's and tomorrow's outage schedule, and outage statistics.
+> A device at home on a UPS checks the real power state every minute and pushes it to a `data` branch when it changes; GitHub Pages serves a single static `index.html`;
+> a Cloudflare Worker reads the emergency-outage Telegram channel and sends visit stats to Telegram. No build step, no dependencies, no server costs.
+> Stack: GitHub Pages, Cloudflare Workers, Home Assistant (optional), Python exporter. The rest of this README is in Ukrainian.
+
 Невелика сторінка для мешканців будинку: **чи є світло зараз**, графік відключень на сьогодні й завтра і статистика відключень (7 / 30 днів / весь час, смуги по днях, журнал).
 
 - Наша сторінка: https://kyrylohn.github.io/svitlo/ (коротко — svitlo.deusops.net), ДТЕК Дніпровські електромережі, група 17.1.
