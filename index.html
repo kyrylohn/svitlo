@@ -130,6 +130,12 @@ svg.chart text{font:11px Onest,system-ui,sans-serif;fill:#8C94A6}
 .rpf input{height:40px;padding:0 12px;border-radius:10px;border:1px solid #3A4254;background:#262D3B;color:#DADDE2;font:inherit;font-size:15px;width:100%}
 .rpf input:focus{outline:none;border-color:#9A7CFF}
 .rpe{min-height:16px;font-size:13px;color:#FF9A6B}
+.gsel{display:inline-flex;align-items:center;gap:2px;margin:-6px -4px -6px -6px;padding:6px 4px 6px 6px;border-radius:8px;color:#8F98AA;font-weight:400}
+.gsel:hover,.gsel[aria-expanded=true]{background:#262D3B;color:#DADDE2}.gsel svg{width:16px;height:16px;flex:none}
+.gp{margin:-16px 0 24px}@media (min-width:560px){.gp{grid-template-columns:1fr 1fr}.gp .rpb,.gp .rpe{grid-column:1/-1}}
+.gp select{height:40px;padding:0 10px;border-radius:10px;border:1px solid #3A4254;background:#262D3B;color:#DADDE2;font:inherit;font-size:15px;width:100%}
+.gp select:focus{outline:none;border-color:#9A7CFF}.gp select:disabled{opacity:.5}
+.gp .home{grid-column:1/-1;font-size:13px;color:#8F98AA}.gp .home a{color:#DADDE2}
 .rpb{display:flex;gap:8px}
 .rpb button{flex:1;height:40px;border-radius:10px;font-weight:600;font-size:14px}
 .rpb .pri{background:#9A7CFF;color:#fff}.rpb .pri:hover{background:#A98EFF}
@@ -197,9 +203,10 @@ a{text-underline-offset:3px}
 <body>
 <main>
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#262D3B"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#FFB057"/></svg><span id="bT">Світло</span><span id="bG">· група 17.1</span></div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#262D3B"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#FFB057"/></svg><span id="bT">Світло</span><button id="bG" class="gsel" aria-expanded="false" aria-controls="gp" title="Змінити місто або чергу"><span id="bGt">· група 17.1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="upd"><i class="dot" id="dot" hidden aria-hidden="true"></i><span id="upd">Завантаження…</span><button id="refresh" aria-label="Оновити"><svg viewBox="0 0 24 24" fill="none" stroke="#DADDE2" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></button></div>
   </div>
+  <div class="rp gp" id="gp" hidden></div>
   <div class="stale" id="stale"></div>
   <section class="hero skel" id="hero"><h1 id="h1">Світло</h1><p id="hp">Завантажую дані…</p><a class="tg" id="chat" hidden target="_blank" rel="noopener"></a></section>
 
@@ -259,10 +266,11 @@ const QS = new URLSearchParams(location.search);
 const C = Object.assign({ title: "Світло", group: "", provider: "", region: "", groupKey: "", dataUrl: "", sensorNote: "датчик у будинку",
   emergencyName: "", emergencyUrl: "", emergencyApi: "", notify: "", chatUrl: "", chatName: "Чат будинку в Telegram", tz: "Europe/Kyiv" }, window.SVITLO || {});
 const R0 = C.region; // регіон, для якого налаштовано канал екстрених (Аварійка)
+const K0 = C.groupKey, HOME0 = !!C.dataUrl; // черга будинку з config.js — для «повернутися до будинку»
 const TRY = /^[\w-]+$/.test(QS.get("r") || "") || /^[\w.]+$/.test(QS.get("q") || "");
 if (TRY) {
   if (/^[\w-]+$/.test(QS.get("r") || "")) C.region = QS.get("r");
-  if (/^[\w.]+$/.test(QS.get("q") || "")) { C.groupKey = QS.get("q"); C.group = C.groupKey.replace(/^GPV/, ""); }
+  if (/^[\w.]+$/.test(QS.get("q") || "")) { C.groupKey = QS.get("q").replace(/^(\d+\.\d+)$/, "GPV$1"); C.group = C.groupKey.replace(/^GPV/, ""); } // ?q=13.1 = ?q=GPV13.1
   C.dataUrl = ""; C.provider = ""; C.chatUrl = "";
   if (C.region !== R0) { C.emergencyName = ""; C.emergencyUrl = ""; C.emergencyApi = ""; } // канал екстрених — лише для свого регіону
 }
@@ -975,7 +983,7 @@ function footLink(url, note, click) {
 (function labels() {
   const grp = C.group ? `група ${C.group}` : "";
   $("bT").textContent = C.title;
-  $("bG").textContent = grp ? `· ${grp}` : "";
+  $("bGt").textContent = grp ? `· ${grp}` : "· обрати чергу";
   document.title = [C.title, grp].filter(Boolean).join(" · ");
   const f = ["Неофіційна сторінка мешканців."];
   if (HAS_HOME) f.push(`Факт відключення — ${C.sensorNote} (оновлення щохвилини, коли вдома є інтернет).`);
@@ -991,6 +999,62 @@ function footLink(url, note, click) {
   }
   if ((HAS_HOME || AV_API) && C.emergencyName && TG_RE.test(C.emergencyUrl)) footLink(C.emergencyUrl, `канал «${C.emergencyName}», звідки беремо орієнтовний час включення при екстрених відключеннях`, "avariika");
 })();
+/* ---------- вибір міста й черги (кнопка біля назви): веде на ?r=<регіон>&q=<черга> ---------- */
+const REGIONS = { dnipro: "Дніпро", kyiv: "Київ", "kyiv-region": "Київська область", odesa: "Одеса" };
+const gpCache = {};
+function gpGroups(r) { // черги, які є у фактичному графіку регіону, з підписами з preset.sch_names
+  return gpCache[r] || (gpCache[r] = fetch(`https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/${encodeURIComponent(r)}.json`)
+    .then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); })
+    .then((c) => {
+      const names = (c.preset && c.preset.sch_names) || {}, keys = new Set();
+      for (const d of Object.values((c.fact && c.fact.data) || {})) Object.keys(d || {}).forEach((k) => keys.add(k));
+      if (!keys.size) Object.keys(names).forEach((k) => keys.add(k));
+      const n = (k) => k.slice(3).split(".").map(Number);
+      return [...keys].filter((k) => /^GPV\d+\.\d+$/.test(k)).sort((a, b) => n(a)[0] - n(b)[0] || n(a)[1] - n(b)[1])
+        .map((k) => [k, String(names[k] || `Черга ${k.slice(3)}`)]);
+    })
+    .catch((e) => { delete gpCache[r]; throw e; }));
+}
+async function gpFill() {
+  const r = $("gpR").value, q = $("gpQ");
+  q.disabled = true; q.replaceChildren(new Option("Завантаження…")); $("gpOk").disabled = true; $("gpE").textContent = "";
+  try {
+    const list = await gpGroups(r);
+    if (!$("gpR") || $("gpR").value !== r) return;
+    const cur = r === C.region ? C.groupKey : "";
+    q.replaceChildren(...list.map(([k, t]) => new Option(t, k, false, k === cur)));
+    q.disabled = !list.length; $("gpOk").disabled = !list.length;
+    if (!list.length) $("gpE").textContent = "Для цього регіону зараз немає графіка.";
+  } catch (e) {
+    if ($("gpR") && $("gpR").value === r) { q.replaceChildren(new Option("—")); $("gpE").textContent = "Не вдалося завантажити черги. Спробуйте ще раз."; }
+  }
+}
+function gpOpen(open) {
+  const el = $("gp");
+  $("bG").setAttribute("aria-expanded", String(open));
+  if (!open) { el.hidden = true; el.replaceChildren(); return; }
+  el.hidden = false;
+  const home = HOME0 && R0 && K0;
+  el.innerHTML = `<div class="rpf"><label>Місто<select id="gpR"></select></label></div>
+    <div class="rpf"><label>Черга<select id="gpQ"></select></label></div>
+    ${home ? `<p class="home">${TRY ? `<a href="${location.pathname}">Повернутися до нашого будинку</a> — з датчиком світла й статистикою.` : "Для іншої черги буде лише графік — датчик і статистика є тільки для нашого будинку."}</p>` : ""}
+    <p class="rpe" id="gpE" aria-live="polite"></p>
+    <div class="rpb"><button class="sec" id="gpX">Скасувати</button><button class="pri" id="gpOk">Показати</button></div>`;
+  const regs = Object.assign({}, REGIONS);
+  if (C.region && !regs[C.region]) regs[C.region] = C.region;
+  $("gpR").replaceChildren(...Object.entries(regs).map(([k, t]) => new Option(t, k, false, k === C.region)));
+  $("gpR").onchange = gpFill;
+  $("gpX").onclick = () => { gpOpen(false); $("bG").focus(); };
+  $("gpOk").onclick = () => {
+    const r = $("gpR").value, k = $("gpQ").value;
+    if (!/^[\w-]+$/.test(r) || !/^GPV\d+\.\d+$/.test(k)) return;
+    const me = QS.has("me") ? "&me=1" : "";
+    location.href = home && r === R0 && k === K0 ? location.pathname + (me ? "?me=1" : "") : `${location.pathname}?r=${encodeURIComponent(r)}&q=${k.slice(3)}${me}`;
+  };
+  el.onkeydown = (e) => { if (e.key === "Escape") $("gpX").click(); };
+  gpFill(); $("gpR").focus();
+}
+$("bG").onclick = () => gpOpen($("gp").hidden);
 if (HAS_HOME && !DATA_LOCAL) try { const c = JSON.parse(localStorage.getItem(CACHE)); if (c && c.v === 1) { D = c; render(); } } catch (e) {}
 $("author").onclick = () => tclick("contact");
 try { const u = new URL(DONATE_URL); if (u.protocol === "https:" && DONATE_HOSTS.includes(u.hostname)) { $("donate").href = u.href; $("donate").onclick = () => tclick("donate"); $("donateRow").hidden = false; } } catch (e) {}
