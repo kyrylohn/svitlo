@@ -24,6 +24,9 @@ window.SVITLO = {
   chatUrl: "https://t.me/pisarz22_22a",
   chatName: "Чат будинку в Telegram",
 
+  // Бот, де мешканець може позначити «у мене є світло», коли датчик каже «немає». "" — не показувати посилання.
+  reportUrl: "https://t.me/pisarz22_bot",
+
   // Сповіщення в Telegram, що сторінкою користуються (Worker з папки worker/). "" — вимкнено.
   notify: "https://svitlo-notify.kyrylohn.workers.dev",
 

@@ -47,6 +47,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .hero h1{font-weight:600;font-size:34px;line-height:1.15;letter-spacing:-.02em}
 .hero h1.off{color:#FF6B5E}
 .hero p{margin-top:8px;font-size:16px;line-height:24px;color:#AEB5C3;max-width:62ch}
+.sus{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(127,212,155,.12);color:#7FD49B;font-size:15px;line-height:22px;width:fit-content;max-width:100%}
+.sus.ask{padding:0;background:none;color:#8F98AA;font-size:14px}.sus[hidden]{display:none}
+.sus a{color:inherit;font-weight:600;white-space:nowrap}.sus.ask a{color:#DADDE2}
+.sus+.tg{display:flex;width:fit-content}.sus+.tg[hidden]{display:none}
 .tg{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px 8px 10px;border-radius:999px;background:#262D3B;color:#DADDE2;font-size:14px;font-weight:600;text-decoration:none}
 .tg[hidden]{display:none}.tg:hover{background:#2E3646}.tg svg{width:20px;height:20px;flex:none}
 .grid{display:grid;gap:16px;margin-top:28px}
@@ -208,7 +212,7 @@ a{text-underline-offset:3px}
   </div>
   <div class="rp gp" id="gp" hidden></div>
   <div class="stale" id="stale"></div>
-  <section class="hero skel" id="hero"><h1 id="h1">Світло</h1><p id="hp">Завантажую дані…</p><a class="tg" id="chat" hidden target="_blank" rel="noopener"></a></section>
+  <section class="hero skel" id="hero"><h1 id="h1">Світло</h1><p id="hp">Завантажую дані…</p><div class="sus" id="sus" hidden></div><a class="tg" id="chat" hidden target="_blank" rel="noopener"></a></section>
 
   <div class="grid">
     <section class="card wide" id="sched">
@@ -264,14 +268,14 @@ a{text-underline-offset:3px}
 /* Налаштування — у config.js. Для перевірки іншої черги без правок: ?r=kyiv&q=GPV3.1 (лише графік, без даних будинку). */
 const QS = new URLSearchParams(location.search);
 const C = Object.assign({ title: "Світло", group: "", provider: "", region: "", groupKey: "", dataUrl: "", sensorNote: "датчик у будинку",
-  emergencyName: "", emergencyUrl: "", emergencyApi: "", notify: "", chatUrl: "", chatName: "Чат будинку в Telegram", tz: "Europe/Kyiv" }, window.SVITLO || {});
+  emergencyName: "", emergencyUrl: "", emergencyApi: "", notify: "", chatUrl: "", reportUrl: "", chatName: "Чат будинку в Telegram", tz: "Europe/Kyiv" }, window.SVITLO || {});
 const R0 = C.region; // регіон, для якого налаштовано канал екстрених (Аварійка)
 const K0 = C.groupKey, HOME0 = !!C.dataUrl; // черга будинку з config.js — для «повернутися до будинку»
 const TRY = /^[\w-]+$/.test(QS.get("r") || "") || /^[\w.]+$/.test(QS.get("q") || "");
 if (TRY) {
   if (/^[\w-]+$/.test(QS.get("r") || "")) C.region = QS.get("r");
   if (/^[\w.]+$/.test(QS.get("q") || "")) { C.groupKey = QS.get("q").replace(/^(\d+\.\d+)$/, "GPV$1"); C.group = C.groupKey.replace(/^GPV/, ""); } // ?q=13.1 = ?q=GPV13.1
-  C.dataUrl = ""; C.provider = ""; C.chatUrl = "";
+  C.dataUrl = ""; C.provider = ""; C.chatUrl = ""; C.reportUrl = "";
   if (C.region !== R0) { C.emergencyName = ""; C.emergencyUrl = ""; C.emergencyApi = ""; } // канал екстрених — лише для свого регіону
 }
 const DATA_LOCAL = QS.get("data"); // лише для тесту: локальний *.json того ж сайту
@@ -441,6 +445,7 @@ function render() {
   dot.hidden = !(HAS_HOME && gen);
   dot.classList.toggle("old", age > 20 * 60);
   hero(now);
+  sus(now, age);
   $("h1").classList.toggle("st", sens && (D.svitlo === "on" || D.svitlo === "off"));
   sched(now);
   $("insCard").hidden = !sens;
@@ -471,6 +476,20 @@ function setTot(sec) { // «докручування» підсумку на п�
     if (k < 1) requestAnimationFrame(step); else countT = null;
   };
   requestAnimationFrame(step);
+}
+
+/* «У мене є світло» від сусідів (з бота): доповнює датчик, статус і статистику не міняє. D.susidy — { n, t } */
+function sus(now, age) {
+  const el = $("sus"), x = D.susidy || {}, n = Math.floor(+x.n) || 0, t = +x.t || 0;
+  const dark = hasSensor() && D.svitlo !== "on";
+  const url = /^https:\/\/t\.me\/\w+$/.test(C.reportUrl) && age < 20 * 60 ? C.reportUrl : ""; // дім мовчить — бот теж
+  const link = (s) => (url ? ` <a href="${url}" target="_blank" rel="noopener">${s}</a>` : "");
+  const has = dark && n > 0 && now - t < 2 * 3600;
+  const w = { 2: "Двоє", 3: "Троє", 4: "Четверо" }[n];
+  const who = n === 1 ? "Один із сусідів повідомляє" : w ? `${w} сусідів повідомляють` : `Сусіди (${n}) повідомляють`;
+  el.hidden = !(has || (dark && url));
+  el.classList.toggle("ask", !has);
+  setHTML(el, has ? `🙋 ${who}, що світло є · о ${hm(t)}${url ? " ·" : ""}${link("У мене теж є")}` : `У вас є світло?${link("Повідомити")}`);
 }
 
 function hero(now) {
