@@ -143,6 +143,8 @@ class Schedule:
     def __init__(self, region):
         self.url = SCHEDULE_URL % region
         self.raw = None
+        self.emergency = False
+        self.fallback = False
         self.fetched = 0
 
     def refresh(self):
@@ -152,14 +154,20 @@ class Schedule:
         try:
             req = urllib.request.Request(self.url, headers={"User-Agent": "svitlo-export"})
             with urllib.request.urlopen(req, timeout=20) as r:
-                fact = json.loads(r.read().decode("utf-8"))["fact"]
+                body = json.loads(r.read().decode("utf-8"))
+            fact = body["fact"]
+            meta = body.get("meta") or {}
             if isinstance(fact.get("data"), dict):
                 self.raw = fact
+                self.emergency = bool(meta.get("emergency"))
+                self.fallback = bool(meta.get("fallback"))
         except Exception as e:
             log("графік: помилка завантаження (%s), лишаю попередній" % e)
 
     def days(self, group_key, today):
         """Повертає (today_spans|None, tomorrow_spans|None) для дат Києва."""
+        if self.emergency or self.fallback:
+            return None, None
         out = []
         for d in (today, today + timedelta(days=1)):
             key = str(int(datetime(d.year, d.month, d.day, tzinfo=KYIV).timestamp()))
@@ -240,10 +248,12 @@ def classify(spans_today, ts):
 def build_grafik(sched, cfg, now_dt):
     today = now_dt.date()
     t_spans, tm_spans = sched.days(cfg["group_key"], today)
+    t_status = "emergency_shutdowns" if sched.emergency else ("waiting_for_schedule" if t_spans is None else ("schedule_applies" if t_spans else "no_outages"))
+    tm_status = "emergency_shutdowns" if sched.emergency else ("waiting_for_schedule" if tm_spans is None else "schedule_applies")
     grafik = {"date": today.isoformat(), "today": t_spans, "tomorrow": tm_spans,
-              "tomorrow_status": "waiting_for_schedule" if tm_spans is None else "schedule_applies",
+              "today_status": t_status, "tomorrow_status": tm_status,
               "dzherelo": "outage-data-ua", "onovleno": sched.raw.get("update"),
-              "ok": t_spans is not None}
+              "ok": t_spans is not None or sched.emergency}
     # планові проміжки на сьогодні+завтра, зшиті через північ
     planned = [dict(sp) for sp in (t_spans or []) if sp["t"] == "p"]
     for sp in (tm_spans or []):

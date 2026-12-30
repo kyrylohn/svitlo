@@ -44,16 +44,76 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .upd button.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stale{display:none;margin:-14px 0 20px;padding:10px 14px;border-radius:12px;background:rgba(255,154,107,.12);color:#FF9A6B;font-size:14px}
-.hero h1{font-weight:600;font-size:34px;line-height:1.15;letter-spacing:-.02em}
+.hero{background:#262D3B;border-radius:20px;padding:20px 20px 18px;border:1px solid rgba(255,255,255,.05)}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h1{font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.02em}
 .hero h1.off{color:#FF6B5E}
-.hero p{margin-top:8px;font-size:16px;line-height:24px;color:#AEB5C3;max-width:62ch}
-.sus{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(127,212,155,.12);color:#7FD49B;font-size:15px;line-height:22px;width:fit-content;max-width:100%}
-.sus.ask{padding:0;background:none;color:#8F98AA;font-size:14px}.sus[hidden]{display:none}
-.sus a{color:inherit;font-weight:600;white-space:nowrap}.sus.ask a{color:#DADDE2}
-.sus+.tg{display:flex;width:fit-content}.sus+.tg[hidden]{display:none}
-.tg{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px 8px 10px;border-radius:999px;background:#262D3B;color:#DADDE2;font-size:14px;font-weight:600;text-decoration:none}
-.tg[hidden]{display:none}.tg:hover{background:#2E3646}.tg svg{width:20px;height:20px;flex:none}
-.grid{display:grid;gap:16px;margin-top:28px}
+.hero p{margin-top:6px;font-size:14px;line-height:21px;color:#9CA4B5;max-width:62ch}
+.hbadge{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:#2E3545;color:#DADDE2}
+.hbadge.on{background:rgba(255,176,87,.14);color:#FFB057;border:1px solid rgba(255,176,87,.28)}
+.hbadge.em{background:rgba(255,107,94,.14);color:#FF8A7F;border:1px solid rgba(255,107,94,.3)}
+.hfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.hfact{background:#1A1F29;border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:11px 13px;min-width:0}
+.hfact span{display:block;font-size:12px;line-height:16px;color:#9CA4B5}
+.hfact b{display:block;font-weight:600;font-size:16px;line-height:22px;margin-top:3px;font-variant-numeric:tabular-nums;color:#DADDE2}
+.hfact b.ok{color:#7FD49B}.hfact b.warn{color:#FFB057}.hfact b.err{color:#FF8A7F}
+.hfact em{display:block;font-style:normal;font-size:12px;line-height:16px;color:#9CA4B5;margin-top:2px}
+.em-ban{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-10px 0 16px;padding:12px 16px;border-radius:16px;background:rgba(255,107,94,.12);border:1px solid rgba(255,107,94,.3);font-size:14px;line-height:20px}
+.em-ban[hidden]{display:none}
+.em-ban b{color:#FF8A7F;font-weight:600;display:block}
+.em-ban span{font-size:12px;color:#DADDE2;opacity:.85}
+.em-ban a{color:#FF8A7F;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.em-ban a:hover{text-decoration:underline}
+.sus{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(127,212,155,.12);border:1px solid rgba(127,212,155,.22);color:#7FD49B;font-size:14px;line-height:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sus[hidden]{display:none}
+.sus a{color:inherit;font-weight:600;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.tg{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:#2E3545;color:#DADDE2;font-size:13px;font-weight:600;text-decoration:none;transition:background .15s}
+.tg[hidden]{display:none}.tg:hover{background:#384052}.tg svg{width:18px;height:18px;flex:none}
+.tg.rep{background:rgba(127,212,155,.15);color:#7FD49B}.tg.rep:hover{background:rgba(127,212,155,.24)}
+.tg.shr{background:transparent;border:1px solid rgba(255,255,255,.12);color:#9CA4B5;font-weight:500;margin-left:auto}.tg.shr:hover{background:rgba(255,255,255,.06);color:#DADDE2}
+.sched-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sched-hd .tabs{margin-bottom:0;min-width:190px}
+.sleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:12px;color:#9CA4B5}
+.sleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sleg .sum{margin-left:auto;color:#DADDE2;font-weight:500;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:6px 11px;border-radius:11px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;background:#2E3545;border:1px solid rgba(255,255,255,.08);color:#DADDE2}
+.chip small{opacity:.75;font-weight:400;margin-left:4px}
+.chip.past{background:#1A1F29;border-color:rgba(255,255,255,.04);color:#6F788B;text-decoration:line-through}
+.chip.now{background:rgba(255,107,94,.16);border-color:rgba(255,107,94,.45);color:#FF8A7F}
+.chip.em{background:rgba(255,107,94,.12);border-color:rgba(255,107,94,.3);color:#FF8A7F}
+.chip.ok{background:rgba(127,212,155,.12);border-color:rgba(127,212,155,.28);color:#7FD49B}
+.chip.mute{background:#1A1F29;border-color:rgba(255,255,255,.05);color:#9CA4B5}
+.teaser{width:100%;text-align:left;background:#262D3B;border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;transition:background .15s}
+.teaser:hover{background:#2B3343}.teaser[hidden]{display:none}
+.teaser span{font-size:14px;color:#9CA4B5}.teaser b{color:#DADDE2;font-weight:600}.teaser .go{color:#FFB057;font-size:13px;font-weight:600;white-space:nowrap}
+.mbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:#2E3545;color:#DADDE2;font-size:13px;font-weight:500;flex:none}
+.mbtn:hover{background:#384052}.mbtn svg{width:17px;height:17px}
+.crumb{font-size:13px;color:#9CA4B5;white-space:nowrap}
+.vbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.vbar h2{font-size:19px;font-weight:600;color:#DADDE2}
+.backbtn{padding:7px 12px;border-radius:10px;background:#262D3B;color:#DADDE2;font-size:13px;font-weight:500}
+.backbtn:hover{background:#2E3545}
+.view[hidden]{display:none}
+.drw-bg{position:fixed;inset:0;background:rgba(10,13,20,.62);backdrop-filter:blur(2px);z-index:50}
+.drw-bg[hidden]{display:none}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:#222836;border-left:1px solid rgba(255,255,255,.08);z-index:51;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:18px;overflow-y:auto;box-shadow:-12px 0 32px rgba(0,0,0,.45)}
+.drw[hidden]{display:none}
+.drw-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drw-hd b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.drw-x{width:34px;height:34px;border-radius:10px;background:#2E3545;color:#DADDE2;font-size:16px;display:grid;place-items:center}
+.drw-x:hover{background:#384052}
+.dnav{display:grid;gap:6px;margin-top:14px}
+.dnav button{width:100%;text-align:left;padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:11px;color:#9CA4B5;transition:background .15s}
+.dnav button:hover{background:rgba(255,255,255,.05)}.dnav button.on{background:#2E3545;color:#DADDE2}
+.dnav button[hidden]{display:none}
+.dnav .ic{font-size:17px;line-height:1}.dnav strong{display:block;font-size:14px;font-weight:600;color:#DADDE2}.dnav small{display:block;font-size:12px;color:#9CA4B5}
+.drw-ft{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;display:grid;gap:8px;font-size:13px;color:#9CA4B5}
+.drw-ft a{color:#9CA4B5;text-decoration:none;display:flex;align-items:center;gap:8px}.drw-ft a:hover{color:#DADDE2}
+.info-grid{display:grid;gap:16px}
+@media (min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.grid{display:grid;gap:16px;margin-top:16px}
 @media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.wide{grid-column:1/-1}}
 .col{display:grid;gap:16px;align-content:start}
 .card{background:#262D3B;border-radius:20px;padding:18px 18px 16px}
@@ -200,67 +260,122 @@ svg.spk{display:block;width:100%;height:18px;margin-top:8px}
 .tabs button:focus-visible,.upd button:focus-visible{outline-offset:-2px}.upd button:focus-visible{border-radius:50%}.tg:focus-visible{border-radius:999px}
 .upd,.day .h,.scale,svg.chart text{font-variant-numeric:tabular-nums}
 a{text-underline-offset:3px}
-@media (max-width:480px){.ins p{font-size:18px;line-height:27px}.pk b{font-size:24px;line-height:30px}.hero h1{font-size:28px}.tot{font-size:34px}.kpi{gap:6px}.kpi div{padding:9px 10px}.kpi b{white-space:normal;font-size:15px;line-height:20px}.kpi em{white-space:normal}.foot{flex-direction:column;gap:2px}}
+@media (max-width:640px){.hfacts{grid-template-columns:1fr}}
+@media (max-width:480px){.ins p{font-size:18px;line-height:27px}.pk b{font-size:24px;line-height:30px}.hero h1{font-size:25px}.tot{font-size:34px}.kpi{gap:6px}.kpi div{padding:9px 10px}.kpi b{white-space:normal;font-size:15px;line-height:20px}.kpi em{white-space:normal}.foot{flex-direction:column;gap:2px}.mbtn span,.crumb{display:none}.tg.shr{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.upd button.spin svg,.hero h1.st::before,.upd .dot{animation:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#262D3B"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#FFB057"/></svg><span id="bT">Світло</span><button id="bG" class="gsel" aria-expanded="false" aria-controls="gp" title="Змінити місто або чергу"><span id="bGt">· група 17.1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="upd"><i class="dot" id="dot" hidden aria-hidden="true"></i><span id="upd">Завантаження…</span><button id="refresh" aria-label="Оновити"><svg viewBox="0 0 24 24" fill="none" stroke="#DADDE2" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></button></div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#262D3B"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#FFB057"/></svg><button id="bHome" style="font-weight:600;color:#DADDE2"><span id="bT">Світло</span></button><button id="bG" class="gsel" aria-expanded="false" aria-controls="gp" title="Змінити місто або чергу"><span id="bGt">· група 17.1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="crumb" id="pCrumb"></span></div>
+    <div class="upd"><i class="dot" id="dot" hidden aria-hidden="true"></i><span id="upd">Завантаження…</span><button id="refresh" aria-label="Оновити"><svg viewBox="0 0 24 24" fill="none" stroke="#DADDE2" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg></button><button id="menuBtn" class="mbtn" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button></div>
   </div>
+  <div class="drw-bg" id="drawerBg" hidden></div>
+  <aside class="drw" id="drawer" role="dialog" aria-label="Навігація" hidden>
+    <div>
+      <div class="drw-hd"><b><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#FFB057"/></svg>Меню «Світло»</b><button class="drw-x" id="drawerClose" aria-label="Закрити">✕</button></div>
+      <nav class="dnav" id="dnav">
+        <button data-v="home" class="on"><span class="ic">⚡</span><span><strong>Зараз і графік</strong><small>Статус будинку та доба</small></span></button>
+        <button data-v="stats" id="navStats"><span class="ic">📊</span><span><strong>Статистика і графіки</strong><small>Динаміка, піки, типи</small></span></button>
+        <button data-v="history" id="navHist"><span class="ic">🗓</span><span><strong>Календар і журнал</strong><small>Теплова карта та історія</small></span></button>
+        <button data-v="info"><span class="ic">ℹ️</span><span><strong>Про сторінку</strong><small>Джерела даних і посилання</small></span></button>
+      </nav>
+    </div>
+    <div class="drw-ft" id="drwLinks"></div>
+  </aside>
   <div class="rp gp" id="gp" hidden></div>
   <div class="stale" id="stale"></div>
-  <section class="hero skel" id="hero"><h1 id="h1">Світло</h1><p id="hp">Завантажую дані…</p><div class="sus" id="sus" hidden></div><a class="tg" id="chat" hidden target="_blank" rel="noopener"></a></section>
 
-  <div class="grid">
-    <section class="card wide" id="sched">
-      <div class="tabs" id="schedTabs" role="tablist" aria-label="День графіка"><button role="tab" data-d="0" class="on">Сьогодні</button><button role="tab" data-d="1">Завтра</button></div>
-      <h2 id="sTitle"></h2>
-      <div class="bar" id="sBar"></div>
-      <div class="scale"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
-      <div class="foot"><span id="sList"></span><span class="sum" id="sSum"></span></div>
-      <div class="av" id="sAv"></div>
-      <div class="vs" id="vs" hidden></div>
+  <div class="view" id="viewHome">
+    <div class="em-ban" id="emBanner" hidden><div><b>⚠️ Графік зараз не діє — екстрені відключення</b><span id="emSub">Діють екстрені відключення</span></div><a id="emLink" hidden target="_blank" rel="noopener">Канал «Аварійка» →</a></div>
+    <section class="hero skel" id="hero">
+      <div class="hero-top"><div><h1 id="h1">Світло</h1><p id="hp">Завантажую дані…</p></div><span class="hbadge" id="hBadge" hidden></span></div>
+      <div class="hfacts" id="hFacts" hidden></div>
+      <div class="sus" id="sus" hidden></div>
+      <div class="acts" id="acts">
+        <a class="tg rep" id="repBtn" hidden target="_blank" rel="noopener">🙋 У мене є світло</a>
+        <a class="tg" id="chat" hidden target="_blank" rel="noopener"></a>
+        <a class="tg" id="botBtn" hidden target="_blank" rel="noopener">🤖 Бот</a>
+        <button class="tg shr" id="shareBtn" type="button">↗ Поділитися</button>
+      </div>
     </section>
 
-    <section class="card wide ins" id="insCard" hidden><p id="ins"></p></section>
-
-    <div class="col" id="statsCol">
-    <section class="card" id="statsCard">
-      <div class="tabs" id="per" role="tablist" aria-label="Період статистики"><button role="tab" data-p="7" class="on">7 днів</button><button role="tab" data-p="30">30 днів</button><button role="tab" data-p="0">Усе</button><button role="tab" data-p="-1" id="perC" aria-haspopup="dialog"></button></div>
-      <div class="rp" id="rp" role="dialog" aria-label="Вибір періоду" hidden></div>
-      <div class="lbl">Без світла</div>
-      <div class="totw"><div class="tot" id="tot">—</div><span class="dl" id="dl" hidden></span></div>
-      <div class="sub" id="sub"></div>
-      <div class="kpi" id="kpi"></div>
-      <svg class="chart" id="chart" role="img" aria-label="Години без світла по днях"></svg>
-      <div class="legend" id="legend"></div>
-      <div id="types"></div>
-      <div class="hint">За графіком — якщо світло зникло в межах планового відключення (за графіком, відомим на той момент). Усе інше — екстрені, як їх рахує ДТЕК.</div>
-    </section>
-      <section class="card" id="hoursCard"><h2>Коли найчастіше без світла <em id="hrSub"></em></h2>
-        <div class="pk"><b id="pkT"></b><span id="pkS"></span></div>
-        <svg class="hist" id="hist" viewBox="0 0 340 92" preserveAspectRatio="none" role="img" aria-label="Частка часу без світла за годинами доби"></svg>
-        <div class="scale"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div></section>
+    <div class="grid">
+      <section class="card wide" id="sched">
+        <div class="sched-hd">
+          <h2 id="sTitle"></h2>
+          <div class="tabs" id="schedTabs" role="tablist" aria-label="День графіка"><button role="tab" data-d="0" class="on">Сьогодні</button><button role="tab" data-d="1">Завтра</button></div>
+        </div>
+        <div class="bar" id="sBar"></div>
+        <div class="scale"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
+        <div class="sleg"><span><i style="background:rgba(255,176,87,.88)"></i>Світло є</span><span><i style="background:#141922;border:1px solid rgba(255,255,255,.15)"></i>За графіком</span><span><i style="background:repeating-linear-gradient(135deg,#141922 0 4px,rgba(255,107,94,.55) 4px 6px)"></i>Екстрене / факт</span><span class="sum" id="sSum"></span></div>
+        <div class="chips" id="sChips"></div>
+        <div class="av" id="sAv"></div>
+        <div class="vs" id="vs" hidden></div>
+      </section>
     </div>
 
-    <div class="col" id="histCol">
-      <section class="card"><h2>Календар <em id="calSub"></em></h2><div class="cal" id="cal"></div>
-        <div class="calk"><span>0 год</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>12+ год без світла</span></div></section>
-      <section class="card"><h2>По днях <em>0 · 6 · 12 · 18 · 24</em></h2><div id="days"></div></section>
-      <section class="card"><h2>Журнал <em id="jrSub"></em></h2><div class="tabs" id="jrTabs" role="tablist" aria-label="Що показати в журналі"><button data-m="off" role="tab">Без світла</button><button data-m="on" role="tab">Зі світлом</button></div><div id="jr"></div></section>
+    <button class="teaser" id="statsTeaser" hidden type="button"><span id="teaserTxt"></span><span class="go">Графіки та журнал →</span></button>
+  </div>
+
+  <div class="view" id="viewStats" hidden>
+    <div class="vbar"><button class="backbtn" data-back type="button">← Назад</button><h2>Статистика і графіки</h2></div>
+    <div class="grid">
+      <section class="card wide ins" id="insCard" hidden><p id="ins"></p></section>
+      <div class="col wide" id="statsCol" style="display:grid;gap:16px">
+        <section class="card" id="statsCard">
+          <div class="tabs" id="per" role="tablist" aria-label="Період статистики"><button role="tab" data-p="7" class="on">7 днів</button><button role="tab" data-p="30">30 днів</button><button role="tab" data-p="0">Усе</button><button role="tab" data-p="-1" id="perC" aria-haspopup="dialog"></button></div>
+          <div class="rp" id="rp" role="dialog" aria-label="Вибір періоду" hidden></div>
+          <div class="lbl">Без світла</div>
+          <div class="totw"><div class="tot" id="tot">—</div><span class="dl" id="dl" hidden></span></div>
+          <div class="sub" id="sub"></div>
+          <div class="kpi" id="kpi"></div>
+          <svg class="chart" id="chart" role="img" aria-label="Години без світла по днях"></svg>
+          <div class="legend" id="legend"></div>
+          <div id="types"></div>
+          <div class="hint">За графіком — якщо світло зникло в межах планового відключення (за графіком, відомим на той момент). Усе інше — екстрені, як їх рахує ДТЕК.</div>
+        </section>
+        <section class="card" id="hoursCard"><h2>Коли найчастіше без світла <em id="hrSub"></em></h2>
+          <div class="pk"><b id="pkT"></b><span id="pkS"></span></div>
+          <svg class="hist" id="hist" viewBox="0 0 340 92" preserveAspectRatio="none" role="img" aria-label="Частка часу без світла за годинами доби"></svg>
+          <div class="scale"><span style="left:0">00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div></section>
+      </div>
     </div>
   </div>
 
-  <footer>
-    <span id="fnote">Неофіційна сторінка мешканців.</span>
-    <span id="flinks"></span>
-    <span id="src" class="fl"><a class="gh" href="https://github.com/kyrylohn/svitlo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>kyrylohn/svitlo</a> — код сторінки й інструкція, як зробити таку для свого будинку</span>
-    <span class="fl"><a class="gh" id="author" href="https://t.me/kyrylo_hn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.56 8.16-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.29.29-.6.29l.21-3.05 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.2 1.01.13.83.93z"/></svg>kyrylo_hn</a> — налаштую таку сторінку для вашого будинку: датчик світла, графік вашої черги, бот у чат</span>
-    <span class="fl" id="donateRow" hidden><a class="gh" id="donate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.2z"/></svg>Підтримати на Base</a> — якщо сторінка стала в пригоді: донат через Base by mono</span>
-  </footer>
+  <div class="view" id="viewHistory" hidden>
+    <div class="vbar"><button class="backbtn" data-back type="button">← Назад</button><h2>Календар і журнал</h2></div>
+    <div class="grid">
+      <div class="col" id="histCol">
+        <section class="card"><h2>Календар <em id="calSub"></em></h2><div class="cal" id="cal"></div>
+          <div class="calk"><span>0 год</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>12+ год без світла</span></div></section>
+        <section class="card"><h2>По днях <em>0 · 6 · 12 · 18 · 24</em></h2><div id="days"></div></section>
+      </div>
+      <div class="col">
+        <section class="card"><h2>Журнал <em id="jrSub"></em></h2><div class="tabs" id="jrTabs" role="tablist" aria-label="Що показати в журналі"><button data-m="off" role="tab">Без світла</button><button data-m="on" role="tab">Зі світлом</button></div><div id="jr"></div></section>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="viewInfo" hidden>
+    <div class="vbar"><button class="backbtn" data-back type="button">← Назад</button><h2>Про сторінку та джерела</h2></div>
+    <div class="info-grid">
+      <section class="card">
+        <h2>Звідки беруться дані</h2>
+        <p id="fnote" style="margin-top:10px;font-size:14px;line-height:22px;color:#9CA4B5">Неофіційна сторінка мешканців.</p>
+      </section>
+      <section class="card">
+        <h2>Посилання</h2>
+        <footer style="margin-top:10px">
+          <span id="flinks" style="margin-top:0"></span>
+          <span id="src" class="fl"><a class="gh" href="https://github.com/kyrylohn/svitlo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>kyrylohn/svitlo</a> — код сторінки й інструкція, як зробити таку для свого будинку</span>
+          <span class="fl"><a class="gh" id="author" href="https://t.me/kyrylo_hn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.56 8.16-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.39c-.16.16-.29.29-.6.29l.21-3.05 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.33-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.54-.2 1.01.13.83.93z"/></svg>kyrylo_hn</a> — налаштую таку сторінку для вашого будинку: датчик світла, графік вашої черги, бот у чат</span>
+          <span class="fl" id="donateRow" hidden><a class="gh" id="donate" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.2z"/></svg>Підтримати на Base</a> — якщо сторінка стала в пригоді: донат через Base by mono</span>
+        </footer>
+      </section>
+    </div>
+  </div>
 </main>
 <script src="config.js"></script>
 <script>
@@ -329,8 +444,27 @@ const nowS = () => Date.now() / 1000;
 const ts = (iso) => (iso ? Date.parse(iso) / 1000 : null);
 
 /* ---------- стан ---------- */
-let D = null, period = 7, rng = null, rp = null, selDay = null, showAll = false, daysAll = false, jrMode = "off", schedDay = 0, lastFetchOk = 0;
+let D = null, period = 7, rng = null, rp = null, selDay = null, showAll = false, daysAll = false, jrMode = "off", schedDay = 0, lastFetchOk = 0, curView = "home";
 const fixed = (x) => (x == null ? null : x);
+const VIEW_NAMES = { home: "", stats: "Статистика і графіки", history: "Календар і журнал", info: "Про сторінку" };
+function setDrawer(open) {
+  $("drawer").hidden = $("drawerBg").hidden = !open;
+  $("menuBtn").setAttribute("aria-expanded", String(open));
+  if (open) { tclick("menu"); $("drawerClose").focus(); }
+}
+function setView(v) {
+  if (!VIEW_NAMES.hasOwnProperty(v)) v = "home";
+  if ((v === "stats" || v === "history") && !hasSensor()) v = "home";
+  curView = v;
+  $("viewHome").hidden = v !== "home";
+  $("viewStats").hidden = v !== "stats";
+  $("viewHistory").hidden = v !== "history";
+  $("viewInfo").hidden = v !== "info";
+  $("pCrumb").textContent = v === "home" ? "" : `/ ${VIEW_NAMES[v]}`;
+  document.querySelectorAll("#dnav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  setDrawer(false);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 
 /* ---------- завантаження ---------- */
 async function load(manual) {
@@ -344,8 +478,9 @@ async function load(manual) {
       if (!D || !D.generated || (d.generated || 0) >= D.generated) { D = d; try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {} }
       lastFetchOk = Date.now();
     } else if (!D) D = { v: 1 };
-    // графік прямо з outage-data-ua — якщо дім його не надіслав (або сторінка без даних будинку)
-    if (OD_URL && !(D.grafik && D.grafik.ok) && (manual || Date.now() - odAt > 5 * 60000)) await loadOD();
+    // графік прямо з outage-data-ua — якщо дім його не надіслав, дата застаріла, або сторінка без даних будинку
+    const tIso = todayIso(nowS());
+    if (OD_URL && !(D.grafik && D.grafik.ok && D.grafik.date === tIso) && (manual || Date.now() - odAt > 5 * 60000)) await loadOD();
     if (AV_API && (manual || Date.now() - avAt > 2 * 60000)) await loadAV();
   } catch (e) {
     if (manual) $("upd").textContent = "Немає звʼязку";
@@ -390,7 +525,10 @@ function odParse(c) {
   const data = c && c.fact && c.fact.data;
   if (!data) return null;
   const p = kp(nowS());
+  const meta = (c && c.meta) || {};
+  const em = !!meta.emergency, fb = !!meta.fallback;
   const day = (t0) => {
+    if (em || fb) return null;
     const h = (data[String(t0)] || {})[C.groupKey];
     if (!h) return null;
     const out = [];
@@ -404,11 +542,15 @@ function odParse(c) {
     return out;
   };
   const today = day(kMid(p.y, p.m, p.d)), tomorrow = day(kMid(p.y, p.m, p.d + 1));
-  return { date: `${p.y}-${pad(p.m)}-${pad(p.d)}`, today, tomorrow, tomorrow_status: tomorrow ? "schedule_applies" : "waiting_for_schedule",
-    dzherelo: "outage-data-ua", onovleno: (c.fact && c.fact.update) || "", ok: !!(today || tomorrow),
-    noGroup: !Object.values(data).some((d) => d && d[C.groupKey]) };
+  const stOf = (d) => (em ? "emergency_shutdowns" : d ? (d.length ? "schedule_applies" : "no_outages") : "waiting_for_schedule");
+  return { date: `${p.y}-${pad(p.m)}-${pad(p.d)}`, today, tomorrow,
+    today_status: stOf(today), tomorrow_status: stOf(tomorrow),
+    dzherelo: "outage-data-ua", onovleno: (c.fact && c.fact.update) || "", ok: !!(today || tomorrow || em),
+    noGroup: !em && !fb && !Object.values(data).some((d) => d && d[C.groupKey]) };
 }
-const gf = () => (D && D.grafik && D.grafik.ok ? D.grafik : G || (D && D.grafik) || {});
+const todayIso = (sec) => { const p = kp(sec); return `${p.y}-${pad(p.m)}-${pad(p.d)}`; };
+const homeFresh = (sec = nowS()) => HAS_HOME && !!D && !!D.generated && sec - D.generated < 20 * 60;
+const gf = () => (D && D.grafik && D.grafik.ok && D.grafik.date === todayIso(nowS()) ? D.grafik : G || (D && D.grafik) || {});
 const hasSensor = () => !!D && ["on", "off", "unknown", "unavailable"].includes(D.svitlo);
 // планові відключення сьогодні+завтра в epoch-секундах, злиті (і через північ)
 function planned() {
@@ -433,8 +575,10 @@ function render() {
   $("hero").classList.remove("skel");
   const now = nowS(), gen = D.generated || 0, age = now - gen;
   const sens = hasSensor();
+  $("navStats").hidden = $("navHist").hidden = !sens;
+  if (!sens && (curView === "stats" || curView === "history")) setView("home");
   $("statsCol").style.display = $("histCol").style.display = sens ? "" : "none";
-  if (HAS_HOME) $("upd").textContent = gen ? `Дані на ${hm(gen)}${dm(gen) !== dm(now) ? ` ${dm(gen)}` : ""}` : "";
+  if (HAS_HOME) $("upd").textContent = gen ? `${hm(gen)}${dm(gen) !== dm(now) ? ` ${dm(gen)}` : ""}` : "";
   else $("upd").textContent = gf().onovleno ? `Графік від ${String(gf().onovleno).replace(/^(\d\d\.\d\d)\.\d{4}/, "$1")}` : "";
   const st = $("stale");
   if (HAS_HOME && gen && age > 20 * 60) {
@@ -449,9 +593,10 @@ function render() {
   $("h1").classList.toggle("st", sens && (D.svitlo === "on" || D.svitlo === "off"));
   sched(now);
   $("insCard").hidden = !sens;
+  $("statsTeaser").hidden = !sens;
   if (sens) insight(now);
   if (!introDone && (sens || !HAS_HOME)) { introDone = true; intro(); }
-  stats(now);
+  if (sens) stats(now);
 }
 
 /* ---------- поява (один раз; повтор — при зміні періоду). Блоки не перебудовуються, якщо HTML не змінився, тож фонове оновлення анімацію не перезапускає. */
@@ -480,62 +625,129 @@ function setTot(sec) { // «докручування» підсумку на п�
 
 /* «У мене є світло» від сусідів (з бота): доповнює датчик, статус і статистику не міняє. D.susidy — { n, t } */
 function sus(now, age) {
-  const el = $("sus"), x = D.susidy || {}, n = Math.floor(+x.n) || 0, t = +x.t || 0;
+  const el = $("sus"), rb = $("repBtn"), x = D.susidy || {}, n = Math.floor(+x.n) || 0, t = +x.t || 0;
   const dark = hasSensor() && D.svitlo !== "on";
   const url = /^https:\/\/t\.me\/\w+$/.test(C.reportUrl) && age < 20 * 60 ? C.reportUrl : ""; // дім мовчить — бот теж
-  const link = (s) => (url ? ` <a href="${url}" target="_blank" rel="noopener">${s}</a>` : "");
   const has = dark && n > 0 && now - t < 2 * 3600;
   const w = { 2: "Двоє", 3: "Троє", 4: "Четверо" }[n];
   const who = n === 1 ? "Один із сусідів повідомляє" : w ? `${w} сусідів повідомляють` : `Сусіди (${n}) повідомляють`;
-  el.hidden = !(has || (dark && url));
-  el.classList.toggle("ask", !has);
-  setHTML(el, has ? `🙋 ${who}, що світло є · о ${hm(t)}${url ? " ·" : ""}${link("У мене теж є")}` : `У вас є світло?${link("Повідомити")}`);
+  el.hidden = !has;
+  if (has) setHTML(el, `<span>🙋 <b>${who}</b>, що світло є · о ${hm(t)}</span>${url ? `<a href="${url}" target="_blank" rel="noopener">У мене теж є</a>` : ""}`);
+  rb.hidden = !(dark && url && !has);
+  if (url) rb.href = url;
 }
 
 function hero(now) {
   const off = D.svitlo === "off" && D.pochatok > 0;
   const zh = D.zhurnal || [];
-  const h1 = $("h1"), hp = $("hp");
+  const h1 = $("h1"), hp = $("hp"), hb = $("hBadge"), hf = $("hFacts"), eb = $("emBanner");
   const ty = { p: "за графіком", e: "екстрене", n: "екстрене" }[D.typ] || "";
   const pl = planned(), cur = pl.find((x) => x.s <= now && x.e > now), nxt = pl.find((x) => x.s > now);
-  const A = avar(), av = ts(A && A.do);
-  const nx = ts(D.nastupne) || (nxt ? nxt.s : null), vk = ts(D.vkliuchennia) || (cur ? cur.e : nxt ? nxt.e : null);
+  const A = avar(), av = ts(A && A.do), g = gf();
+  const isEm = !!(A && A.ne_diie) || g.today_status === "emergency_shutdowns";
+  const fresh = homeFresh(now);
+  const nx = (!isEm && fresh && ts(D.nastupne)) || (nxt ? nxt.s : null);
+  const vk = (!isEm && fresh && ts(D.vkliuchennia)) || (cur ? cur.e : nxt ? nxt.e : null);
   const t0 = kMid(kp(now).y, kp(now).m, kp(now).d);
   let todaySec = 0;
   for (const x of journal()) if (x.e > t0) todaySec += Math.min(x.e, now) - Math.max(x.s, t0);
-  const sh = `Сьогодні без світла ${todaySec > 30 ? dur(todaySec) : "0 хв"}.`;
+  const todayStr = todaySec > 30 ? dur(todaySec) : "0 хв";
   const when = (t) => { const a = kp(t), b = kp(now); const dd = Math.round((kMid(a.y, a.m, a.d) - kMid(b.y, b.m, b.d)) / 86400); return `${dd === 0 ? "сьогодні" : dd === 1 ? "завтра" : dm(t)} о ${hm(t)}`; };
+  const setFacts = (arr) => {
+    hf.hidden = !arr.length;
+    setHTML(hf, arr.map((f) => `<div class="hfact"><span>${f.k}</span><b${f.c ? ` class="${f.c}"` : ""}>${f.v}</b><em>${f.s || ""}</em></div>`).join(""));
+  };
+  const setBadge = (txt, cls) => { hb.hidden = !txt; hb.textContent = txt || ""; hb.className = `hbadge${cls ? ` ${cls}` : ""}`; };
+
+  // Банер екстрених
+  eb.hidden = !isEm;
+  if (isEm) {
+    const srcParts = [];
+    if (g.today_status === "emergency_shutdowns") srcParts.push(g.dzherelo === "outage-data-ua" ? "ДТЕК" : g.dzherelo || "ДТЕК");
+    if (A && A.ne_diie && C.emergencyName) srcParts.push(`«${C.emergencyName}»`);
+    $("emSub").textContent = srcParts.length ? `Підтверджено: ${srcParts.join(" та ")}` : "Плановий графік тимчасово не застосовується";
+    const el = $("emLink");
+    if (C.emergencyName && TG_RE.test(C.emergencyUrl)) { el.hidden = false; el.href = C.emergencyUrl; el.textContent = `«${C.emergencyName}» →`; el.onclick = () => tclick("avariika"); }
+    else el.hidden = true;
+  }
+
   if (!hasSensor()) { // лише графік, без датчика
-    const g = gf();
     const as = ts(A && A.post_time);
-    if (av && av > now && (!as || as <= now)) { // канал пише про екстрені для черги — це не факт про конкретний будинок
+    if (av && av > now && (!as || as <= now)) {
       h1.className = "off"; h1.textContent = "Екстрені відключення";
-      hp.textContent = `За «${C.emergencyName || "Аварійка"}» для черги ${C.group} — орієнтовно до ${hm(av)}${A.mozhlyve_podovzhennia ? " (можливе подовження)" : ""}. Це дані каналу, а не датчика в будинку.`;
+      hp.textContent = `За «${C.emergencyName || "Аварійка"}» для черги ${C.group} — це дані каналу, а не датчика в будинку.`;
+      setBadge("Екстрені", "em");
+      setFacts([
+        { k: "Орієнтовно до", v: hm(av), s: A.mozhlyve_podovzhennia ? "можливе подовження" : "за даними каналу", c: "warn" },
+        { k: "Статус графіка", v: isEm ? "Не діє" : "Уточнюється", s: `черга ${C.group}`, c: "err" },
+        { k: "Джерело", v: C.emergencyName || "Аварійка", s: "оновлення кожні 3 хв" },
+      ]);
       return;
     }
-    const nd = A && A.ne_diie ? ` За «${C.emergencyName || "Аварійка"}» графік зараз не діє — можливі екстрені відключення.` : "";
-    if (!g.ok) { h1.className = ""; h1.textContent = "Немає даних графіка"; hp.textContent = g.noGroup ? `Черги ${C.groupKey} немає у файлі регіону «${C.region}».` : "Не вдалося завантажити графік. Спробуйте оновити."; return; }
-    if (cur) { h1.className = "off"; h1.textContent = "За графіком зараз відключення"; hp.textContent = `Світло має зʼявитися ${when(cur.e)}.${nxt ? ` Наступне відключення — ${when(nxt.s)}, до ${hm(nxt.e)}.` : ""}${nd}`; }
-    else { h1.className = ""; h1.textContent = "За графіком світло є"; hp.textContent = (nxt ? `Наступне відключення — ${when(nxt.s)}, до ${hm(nxt.e)}.` : "Найближчим часом відключень за графіком немає.") + nd; }
+    if (!g.ok && !isEm) {
+      h1.className = ""; h1.textContent = "Немає даних графіка";
+      hp.textContent = g.noGroup ? `Черги ${C.groupKey} немає у файлі регіону «${C.region}».` : "Не вдалося завантажити графік. Спробуйте оновити.";
+      setBadge("", ""); setFacts([]); return;
+    }
+    if (isEm) {
+      h1.className = "off"; h1.textContent = "Графік не діє";
+      hp.textContent = `У регіоні діють екстрені відключення (черга ${C.group}).`;
+      setBadge("Екстрені", "em"); setFacts([]); return;
+    }
+    if (cur) {
+      h1.className = "off"; h1.textContent = "За графіком зараз відключення";
+      hp.textContent = `Дані графіка для черги ${C.group} (без датчика в будинку).`;
+      setBadge("За графіком", "");
+      setFacts([
+        { k: "Включення за графіком", v: hm(cur.e), s: `через ${dur(cur.e - now)}`, c: "ok" },
+        { k: "Наступне відключення", v: nxt ? when(nxt.s) : "Немає", s: nxt ? `до ${hm(nxt.e)}` : "найближчим часом" },
+        { k: "Черга", v: C.group || "—", s: C.provider || "outage-data-ua" },
+      ]);
+    } else {
+      h1.className = ""; h1.textContent = "За графіком світло є";
+      hp.textContent = `Дані графіка для черги ${C.group} (без датчика в будинку).`;
+      setBadge("За графіком", "on");
+      setFacts([
+        { k: "Наступне відключення", v: nxt ? when(nxt.s) : "Немає", s: nxt ? `через ${dur(nxt.s - now)} · до ${hm(nxt.e)}` : "найближчим часом", c: nxt ? "warn" : "ok" },
+        { k: "Черга", v: C.group || "—", s: C.provider || "outage-data-ua" },
+        { k: "Статус", v: "Діє графік", s: "відкриті дані" },
+      ]);
+    }
     return;
   }
   if (D.svitlo === "unknown" || D.svitlo === "unavailable") {
-    h1.className = ""; h1.textContent = "Невідомо, чи є світло"; hp.textContent = "Датчик у щитку зараз не відповідає. " + sh; return;
+    h1.className = ""; h1.textContent = "Невідомо, чи є світло";
+    hp.textContent = "Датчик у щитку зараз не відповідає.";
+    setBadge("Невідомо", "");
+    setFacts([{ k: "Сьогодні без світла", v: todayStr, s: "за відомими даними" }]);
+    return;
   }
   if (off) {
     h1.className = "off"; h1.textContent = `Світла немає ${dur(now - D.pochatok)}`;
-    let s = `Зникло о ${hm(D.pochatok)}${dm(D.pochatok) !== dm(now) ? ` (${dm(D.pochatok)})` : ""}${ty ? `, відключення ${ty}` : ""}.`;
-    if (av && av > now) s += ` За «${C.emergencyName || "Аварійка"}» — до ${hm(av)}${A.mozhlyve_podovzhennia ? " (можливе подовження)" : ""}.`;
-    else if (vk && vk > now) s += ` За графіком включення ${when(vk)}.`;
-    const vr = ts(D.vruchnu); // орієнтовний час із повідомлень в інших чатах (вписує власник датчика)
-    if (vr) s += vr > now ? ` За повідомленнями — орієнтовно до ${hm(vr)}.` : ` За повідомленнями мали включити о ${hm(vr)}.`;
-    hp.textContent = `${s} ${sh}`;
+    hp.textContent = `Зникло о ${hm(D.pochatok)}${dm(D.pochatok) !== dm(now) ? ` (${dm(D.pochatok)})` : ""}${ty ? `, відключення ${ty}` : ""} · ${C.sensorNote}.`;
+    setBadge(D.typ === "p" ? "За графіком" : "Екстрене", D.typ === "p" ? "" : "em");
+    const vr = ts(D.vruchnu);
+    let f1;
+    if (av && av > now) f1 = { k: "За «" + (C.emergencyName || "Аварійка") + "»", v: `до ${hm(av)}`, s: A.mozhlyve_podovzhennia ? "можливе подовження" : `залишилось ~${dur(av - now)}`, c: "warn" };
+    else if (vr) f1 = { k: "За повідомленнями", v: vr > now ? `до ${hm(vr)}` : `мали о ${hm(vr)}`, s: vr > now ? `залишилось ~${dur(vr - now)}` : "орієнтовний час минув", c: "warn" };
+    else if (!isEm && vk && vk > now) f1 = { k: "Включення за графіком", v: hm(vk), s: `залишилось ~${dur(vk - now)}`, c: "ok" };
+    else f1 = { k: "Орієнтовне включення", v: "Невідомо", s: isEm ? "екстрені відключення" : "немає даних", c: "err" };
+    const f2 = isEm
+      ? { k: "Статус графіка", v: "Не діє", s: "тривають екстрені", c: "err" }
+      : (nx && nx > now ? { k: "Наступне відключення", v: when(nx), s: vk && vk > nx ? `до ${hm(vk)}` : "за графіком" } : { k: "Статус графіка", v: "Діє", s: "планових більше немає" });
+    setFacts([f1, f2, { k: "Сьогодні без світла", v: todayStr, s: "від початку доби" }]);
   } else {
-    h1.className = ""; h1.textContent = zh.length ? `Світло є ${dur(now - zh[zh.length - 1].e)}` : "Світло є";
-    let s = sh;
-    if (nx && nx > now) s += ` Наступне відключення за графіком — ${when(nx)}${vk && vk > nx ? `, до ${hm(vk)}` : ""}.`;
-    else s += " Найближчим часом відключень за графіком немає.";
-    hp.textContent = s;
+    const since = zh.length ? zh[zh.length - 1].e : null;
+    h1.className = ""; h1.textContent = since ? `Світло є ${dur(now - since)}` : "Світло є";
+    hp.textContent = since ? `Зʼявилося о ${hm(since)}${dm(since) !== dm(now) ? ` (${dm(since)})` : ""} · ${C.sensorNote}.` : `${C.sensorNote}.`;
+    setBadge("Мережа є", "on");
+    const f1 = isEm
+      ? { k: "Статус графіка", v: "Не діє", s: "можливі екстрені", c: "err" }
+      : (nx && nx > now ? { k: "Наступне відключення", v: when(nx), s: `через ${dur(nx - now)}${vk && vk > nx ? ` · до ${hm(vk)}` : ""}`, c: "warn" } : { k: "Наступне відключення", v: "Немає", s: "найближчим часом", c: "ok" });
+    const f2 = av && av > now
+      ? { k: "«" + (C.emergencyName || "Аварійка") + "»", v: `до ${hm(av)}`, s: "екстрені для черги " + C.group, c: "err" }
+      : { k: "Черга", v: `Група ${C.group}`, s: isEm ? "екстрений режим" : "за графіком ДТЕК" };
+    setFacts([f1, f2, { k: "Сьогодні без світла", v: todayStr, s: "від початку доби" }]);
   }
 }
 
@@ -546,42 +758,59 @@ function sched(now) {
   const [gy, gm, gd] = (g.date || "").split("-").map(Number);
   const shift = gy ? Math.round((kMid(today.y, today.m, today.d) - kMid(gy, gm, gd)) / 86400) : 0;
   const pick = (k) => { const i = k + shift; return i === 0 ? g.today : i === 1 ? g.tomorrow : null; };
+  const pickSt = (k) => { const i = k + shift; return i === 0 ? g.today_status : i === 1 ? g.tomorrow_status : null; };
   document.querySelectorAll("#schedTabs button").forEach((b) => { b.classList.toggle("on", +b.dataset.d === schedDay); b.setAttribute("aria-selected", +b.dataset.d === schedDay); });
   const t0 = kMid(today.y, today.m, today.d + schedDay);
   const p = kp(t0 + 3600);
   $("sTitle").innerHTML = `${schedDay ? "Завтра" : "Сьогодні"} <em>${DNF[p.wd]}, ${p.d} ${MN[p.m - 1]}</em>`;
-  const spans = pick(schedDay);
+  const A = avar(), av = ts(A && A.do), as = ts(A && A.post_time);
+  const spans = pick(schedDay), daySt = pickSt(schedDay);
+  const emDay = daySt === "emergency_shutdowns" || (!schedDay && !!(A && A.ne_diie));
+  const waitDay = daySt === "waiting_for_schedule";
   const bar = $("sBar"), pct = (m) => `${((m / 1440) * 100).toFixed(3)}%`;
-  let html = "", list = "", sum = 0;
-  if (Array.isArray(spans)) {
+  const nowM = (now - t0) / 60;
+  let html = "", chips = "", sum = 0;
+  if (!emDay && !waitDay && Array.isArray(spans)) {
     const pl = spans.filter((x) => x.t === "p").sort((a, b) => a.s - b.s);
     for (const x of pl) { html += `<i class="p" style="left:${pct(x.s)};width:${pct(x.e - x.s)}"></i>`; sum += x.e - x.s; }
-    list = pl.length ? pl.map((x) => `${hmm(x.s)}–${x.e >= 1440 ? "24:00" : hmm(x.e)}`).join(", ") : "Відключень за графіком немає";
+    chips = pl.length
+      ? pl.map((x) => {
+          const isPast = !schedDay && x.e <= nowM, isNow = !schedDay && x.s <= nowM && nowM < x.e;
+          const cls = isNow ? " now" : isPast ? " past" : "";
+          return `<span class="chip${cls}">${hmm(x.s)}–${x.e >= 1440 ? "24:00" : hmm(x.e)}<small>${dur((x.e - x.s) * 60)}${isNow ? " · зараз" : ""}</small></span>`;
+        }).join("")
+      : `<span class="chip ok">Відключень за графіком немає</span>`;
     bar.classList.remove("none");
   } else {
     bar.classList.add("none");
-    list = g.noGroup ? `Черги ${C.groupKey} немає у даних регіону` : schedDay && (g.tomorrow_status === "waiting_for_schedule" || !g.tomorrow || !g.tomorrow.length) ? "Графік на завтра ще не оприлюднено" : "Немає даних графіка";
+    // При екстрених сьогодні показуємо на смузі фактичні відключення з журналу
+    if (emDay && !schedDay && hasSensor()) {
+      for (const x of journal()) {
+        const a = Math.max(0, (x.s - t0) / 60), b = Math.min(1440, (x.e - t0) / 60);
+        if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(Math.max(b - a, 14))}"></i>`;
+      }
+    }
+    const msg = emDay ? "⚠️ Графік не діє — екстрені відключення" : g.noGroup ? `Черги ${C.groupKey} немає у даних регіону` : schedDay ? "Графік на завтра ще не оприлюднено" : "Немає даних графіка";
+    chips = `<span class="chip ${emDay ? "em" : "mute"}">${msg}</span>`;
   }
   // екстрене зараз: від зникнення світла до часу з Аварійки
-  const A = avar(), av = ts(A && A.do), as = ts(A && A.post_time);
   let avTxt = "";
-  if (!schedDay && !hasSensor() && av && av > now && (!as || as <= now)) { // без датчика: від поста в каналі до «до HH:MM»
+  if (!schedDay && !hasSensor() && av && av > now && (!as || as <= now)) {
     const a = Math.max(0, ((as || now) - t0) / 60), b = Math.min(1440, (av - t0) / 60);
     if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(b - a)}"></i>`;
     avTxt = `Екстрені до ${hm(av)}`;
   } else if (!schedDay && D.svitlo === "off" && D.pochatok > 0) {
     const vr = ts(D.vruchnu), until = av && av > now ? av : vr && vr > now ? vr : now;
     const a = Math.max(0, (D.pochatok - t0) / 60), b = Math.min(1440, (until - t0) / 60);
-    if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(b - a)}"></i>`;
+    if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(Math.max(b - a, 14))}"></i>`;
     avTxt = av && av > now ? `Екстрені до ${hm(av)}` : vr && vr > now ? `Орієнтовно до ${hm(vr)} (за повідомленнями)` : D.typ === "e" ? "Екстрене відключення" : "";
   }
   if (!schedDay) {
-    const m = (now - t0) / 60;
-    html += `<i class="past" style="width:${pct(m)}"></i><i class="now" style="left:${pct(m)}"></i>`;
+    html += `<i class="past" style="width:${pct(nowM)}"></i><i class="now" style="left:${pct(nowM)}"></i>`;
   }
   bar.innerHTML = html + '<i class="g"></i>';
-  $("sList").textContent = list;
-  $("sSum").textContent = Array.isArray(spans) && sum ? `без світла ${dur(sum * 60)}` : "";
+  setHTML($("sChips"), chips);
+  $("sSum").textContent = !emDay && !waitDay && Array.isArray(spans) && sum ? `без світла ${dur(sum * 60)}` : emDay ? "плановий графік не діє" : "";
   $("sAv").textContent = avTxt;
   const vs = $("vs");
   vs.hidden = !!schedDay || !hasSensor();
@@ -894,6 +1123,8 @@ function insight(now) {
     else if (e <= 0.4) out.push(`Переважно — <b>за графіком</b> (${Math.round((1 - e) * 100)}% часу без світла).`);
   }
   setHTML($("ins"), out.join(" "));
+  const pk = tot >= 3600 ? ` · пік <b>${hRange(byHour(buildDays(list, F, kMid(tp.y, tp.m, tp.d)), now).peak)}</b>` : "";
+  setHTML($("teaserTxt"), `📊 За 7 днів без світла <b>${tot >= 60 ? dur(tot) : "0 хв"}</b>${pk}`);
 }
 
 function chart(days) {
@@ -943,9 +1174,10 @@ const tclick = (c) => TR.clicks.add(c);
   const visitNo = (+store("svitlo-visits") || 0) + 1;
   store("svitlo-visits", String(visitNo));
   if (!store("svitlo-first")) store("svitlo-first", new Date().toLocaleDateString("uk-UA", { timeZone: TZ }));
+  const openedAt = new Date().toISOString();
   const visit = () => ({
     visitNo, firstSeen: visitNo > 1 ? store("svitlo-first") : "", referrer: document.referrer, from: qs.get("from") || "",
-    openedAt: new Date().toISOString(), state: ($("h1") && $("h1").textContent) || "",
+    openedAt, state: ($("h1") && $("h1").textContent) || "",
   });
   const seconds = () => Math.round((TR.visible + (TR.since ? Date.now() - TR.since : 0)) / 1000);
   addEventListener("scroll", () => {
@@ -1013,10 +1245,24 @@ function footLink(url, note, click) {
     a.href = C.chatUrl; a.hidden = false;
     a.onclick = () => tclick("chat");
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M5.4 11.7l11.2-4.3c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z"/></svg>`;
-    a.append(C.chatName || "Чат будинку в Telegram");
+    a.append("Чат будинку");
     footLink(C.chatUrl, "чат будинку: новини й обговорення", "chat");
   }
+  if (/^https:\/\/t\.me\/\w+$/.test(C.reportUrl)) {
+    const b = $("botBtn"); b.href = C.reportUrl; b.hidden = false;
+    footLink(C.reportUrl, "бот у Telegram: статус, графік і позначка «у мене є світло»");
+  }
   if ((HAS_HOME || AV_API) && C.emergencyName && TG_RE.test(C.emergencyUrl)) footLink(C.emergencyUrl, `канал «${C.emergencyName}», звідки беремо орієнтовний час включення при екстрених відключеннях`, "avariika");
+  // Швидкі посилання в бургер-меню
+  const dl = $("drwLinks");
+  const addDrw = (url, label, ck) => {
+    const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = label;
+    if (ck) a.onclick = () => tclick(ck);
+    dl.append(a);
+  };
+  if (TG_RE.test(C.chatUrl)) addDrw(C.chatUrl, "✈️ Чат будинку", "chat");
+  if (/^https:\/\/t\.me\/\w+$/.test(C.reportUrl)) addDrw(C.reportUrl, "🤖 Бот у Telegram");
+  if ((HAS_HOME || AV_API) && C.emergencyName && TG_RE.test(C.emergencyUrl)) addDrw(C.emergencyUrl, `⚠️ «${C.emergencyName}»`, "avariika");
 })();
 /* ---------- вибір міста й черги (кнопка біля назви): веде на ?r=<регіон>&q=<черга> ---------- */
 const REGIONS = { dnipro: "Дніпро", kyiv: "Київ", "kyiv-region": "Київська область", odesa: "Одеса" };
@@ -1074,6 +1320,23 @@ function gpOpen(open) {
   gpFill(); $("gpR").focus();
 }
 $("bG").onclick = () => gpOpen($("gp").hidden);
+$("bHome").onclick = () => setView("home");
+$("menuBtn").onclick = () => setDrawer($("drawer").hidden);
+$("drawerClose").onclick = $("drawerBg").onclick = () => setDrawer(false);
+document.querySelectorAll("#dnav button").forEach((b) => (b.onclick = () => setView(b.dataset.v)));
+document.querySelectorAll("[data-back]").forEach((b) => (b.onclick = () => setView("home")));
+$("statsTeaser").onclick = () => setView("stats");
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("drawer").hidden) setDrawer(false); });
+$("shareBtn").onclick = async () => {
+  tclick("share");
+  const u = location.href;
+  try {
+    if (navigator.share) { await navigator.share({ title: document.title, url: u }); return; }
+    await navigator.clipboard.writeText(u);
+    const b = $("shareBtn"), o = b.textContent;
+    b.textContent = "✓ Скопійовано"; setTimeout(() => (b.textContent = o), 1600);
+  } catch (e) {}
+};
 if (HAS_HOME && !DATA_LOCAL) try { const c = JSON.parse(localStorage.getItem(CACHE)); if (c && c.v === 1) { D = c; render(); } } catch (e) {}
 $("author").onclick = () => tclick("contact");
 try { const u = new URL(DONATE_URL); if (u.protocol === "https:" && DONATE_HOSTS.includes(u.hostname)) { $("donate").href = u.href; $("donate").onclick = () => tclick("donate"); $("donateRow").hidden = false; } } catch (e) {}
