@@ -113,6 +113,41 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .drw-ft a{color:#9CA4B5;text-decoration:none;display:flex;align-items:center;gap:8px}.drw-ft a:hover{color:#DADDE2}
 .info-grid{display:grid;gap:16px}
 @media (min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+/* Карта України */
+.map-stat{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.map-stat b{font-size:26px;font-weight:600;color:#DADDE2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.map-stat span{font-size:14px;color:#9CA4B5}
+.map-sub{font-size:12px;color:#9CA4B5;margin-top:4px}
+.map-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:#9CA4B5}
+.map-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.map-wrap{position:relative;margin-top:14px}
+svg.uamap{width:100%;height:auto;display:block;max-height:420px}
+svg.uamap path{stroke:#1E2430;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:fill .2s,opacity .15s}
+svg.uamap path:hover{opacity:.86;stroke:#DADDE2;stroke-width:1.6}
+svg.uamap path.me{stroke:#FFB057;stroke-width:2}
+svg.uamap path.sel{stroke:#DADDE2;stroke-width:2.2}
+.map-tip{position:absolute;top:8px;right:8px;padding:6px 10px;border-radius:10px;background:rgba(20,25,34,.92);border:1px solid rgba(255,255,255,.1);font-size:12px;color:#DADDE2;pointer-events:none;font-variant-numeric:tabular-nums}
+.map-tip[hidden]{display:none}
+.map-ctrl{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border-radius:14px;background:#1A1F29}
+.map-now{padding:6px 12px;border-radius:9px;background:#2E3545;color:#DADDE2;font-size:13px;font-weight:600;white-space:nowrap}
+.map-now:hover{background:#384052}.map-now.on{background:#FFB057;color:#1E2430}
+.map-ctrl input[type=range]{flex:1;accent-color:#FFB057;cursor:pointer;min-width:0}
+.map-time{font-size:13px;font-weight:500;color:#DADDE2;white-space:nowrap;min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.reg-list{display:grid;gap:2px;margin-top:12px}
+.reg-item{border-radius:12px;transition:background .15s}
+.reg-btn{width:100%;text-align:left;padding:10px 10px 8px;display:grid;gap:6px;border-radius:12px}
+.reg-btn:hover{background:rgba(255,255,255,.04)}
+.reg-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px}
+.reg-top b{font-weight:500;color:#DADDE2}.reg-top span{font-size:13px;color:#9CA4B5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reg-top span.em{color:#FF8A7F;font-weight:500}.reg-top span.ok{color:#7FD49B}
+.reg-bar{height:4px;border-radius:2px;background:#2E3545;overflow:hidden;display:flex}
+.reg-bar i{display:block;height:100%}
+.reg-bar .off{background:#4A5366}.reg-bar .em{background:#FF6B5E}.reg-bar .on{background:#FFB057}
+.reg-det{padding:4px 10px 12px;display:grid;gap:6px;font-size:13px;color:#9CA4B5;border-top:1px solid rgba(255,255,255,.05);margin-top:2px}
+.reg-det[hidden]{display:none}
+.reg-q{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px 10px;font-variant-numeric:tabular-nums}
+.reg-q .qd{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:0}
+.reg-q a{color:#FFB057;font-size:12px;text-decoration:none;white-space:nowrap}.reg-q a:hover{text-decoration:underline}
 .grid{display:grid;gap:16px;margin-top:16px}
 @media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.wide{grid-column:1/-1}}
 .col{display:grid;gap:16px;align-content:start}
@@ -277,6 +312,7 @@ a{text-underline-offset:3px}
       <div class="drw-hd"><b><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#FFB057"/></svg>Меню «Світло»</b><button class="drw-x" id="drawerClose" aria-label="Закрити">✕</button></div>
       <nav class="dnav" id="dnav">
         <button data-v="home" class="on"><span class="ic">⚡</span><span><strong>Зараз і графік</strong><small>Статус будинку та доба</small></span></button>
+        <button data-v="map"><span class="ic">🗺</span><span><strong>Карта України</strong><small>Відключення по областях</small></span></button>
         <button data-v="stats" id="navStats"><span class="ic">📊</span><span><strong>Статистика і графіки</strong><small>Динаміка, піки, типи</small></span></button>
         <button data-v="history" id="navHist"><span class="ic">🗓</span><span><strong>Календар і журнал</strong><small>Теплова карта та історія</small></span></button>
         <button data-v="info"><span class="ic">ℹ️</span><span><strong>Про сторінку</strong><small>Джерела даних і посилання</small></span></button>
@@ -295,6 +331,7 @@ a{text-underline-offset:3px}
       <div class="sus" id="sus" hidden></div>
       <div class="acts" id="acts">
         <a class="tg rep" id="repBtn" hidden target="_blank" rel="noopener">🙋 У мене є світло</a>
+        <button class="tg" id="mapBtn" type="button">🗺 Карта України</button>
         <a class="tg" id="chat" hidden target="_blank" rel="noopener"></a>
         <a class="tg" id="botBtn" hidden target="_blank" rel="noopener">🤖 Бот</a>
         <button class="tg shr" id="shareBtn" type="button">↗ Поділитися</button>
@@ -317,6 +354,34 @@ a{text-underline-offset:3px}
     </div>
 
     <button class="teaser" id="statsTeaser" hidden type="button"><span id="teaserTxt"></span><span class="go">Графіки та журнал →</span></button>
+  </div>
+
+  <div class="view" id="viewMap" hidden>
+    <div class="vbar"><button class="backbtn" data-back type="button">← Назад</button><h2>Карта відключень України</h2></div>
+    <section class="card">
+      <div class="map-stat"><b id="mapHead">Завантаження…</b><span id="mapHeadSub"></span></div>
+      <div class="map-sub" id="mapSub">Дані обленерго з outage-data-ua · посуньте час унизу, щоб подивитися вечір чи завтра</div>
+      <div class="map-leg">
+        <span><i style="background:#FFB057"></i>світло є</span>
+        <span><i style="background:#8A6A42"></i>частково без світла</span>
+        <span><i style="background:#3A4252"></i>більшість без світла</span>
+        <span><i style="background:#FF6B5E"></i>екстрені відключення</span>
+        <span><i style="background:#212735;border:1px solid #323B4C"></i>графіка немає</span>
+      </div>
+      <div class="map-wrap">
+        <svg class="uamap" id="uaMap" viewBox="0 0 600 400" role="img" aria-label="Карта відключень світла по областях України"></svg>
+        <div class="map-tip" id="mapTip" hidden></div>
+      </div>
+      <div class="map-ctrl">
+        <button class="map-now on" id="mapNow" type="button">Зараз</button>
+        <input type="range" id="mapSlider" min="0" max="47" value="0" aria-label="Час на карті">
+        <span class="map-time" id="mapTime">—</span>
+      </div>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>По областях <em id="regSub">натисніть область, щоб побачити черги</em></h2>
+      <div class="reg-list" id="regList"></div>
+    </section>
   </div>
 
   <div class="view" id="viewStats" hidden>
@@ -378,6 +443,7 @@ a{text-underline-offset:3px}
   </div>
 </main>
 <script src="config.js"></script>
+<script src="ua-map.js"></script>
 <script>
 "use strict";
 /* Налаштування — у config.js. Для перевірки іншої черги без правок: ?r=kyiv&q=GPV3.1 (лише графік, без даних будинку). */
@@ -446,7 +512,7 @@ const ts = (iso) => (iso ? Date.parse(iso) / 1000 : null);
 /* ---------- стан ---------- */
 let D = null, period = 7, rng = null, rp = null, selDay = null, showAll = false, daysAll = false, jrMode = "off", schedDay = 0, lastFetchOk = 0, curView = "home";
 const fixed = (x) => (x == null ? null : x);
-const VIEW_NAMES = { home: "", stats: "Статистика і графіки", history: "Календар і журнал", info: "Про сторінку" };
+const VIEW_NAMES = { home: "", map: "Карта України", stats: "Статистика і графіки", history: "Календар і журнал", info: "Про сторінку" };
 function setDrawer(open) {
   $("drawer").hidden = $("drawerBg").hidden = !open;
   $("menuBtn").setAttribute("aria-expanded", String(open));
@@ -457,12 +523,14 @@ function setView(v) {
   if ((v === "stats" || v === "history") && !hasSensor()) v = "home";
   curView = v;
   $("viewHome").hidden = v !== "home";
+  $("viewMap").hidden = v !== "map";
   $("viewStats").hidden = v !== "stats";
   $("viewHistory").hidden = v !== "history";
   $("viewInfo").hidden = v !== "info";
   $("pCrumb").textContent = v === "home" ? "" : `/ ${VIEW_NAMES[v]}`;
   document.querySelectorAll("#dnav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
   setDrawer(false);
+  if (v === "map") { tclick("map"); mapLoad(); }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -1319,8 +1387,199 @@ function gpOpen(open) {
   el.onkeydown = (e) => { if (e.key === "Escape") $("gpX").click(); };
   gpFill(); $("gpR").focus();
 }
+/* ---------- Карта відключень України (outage-data-ua, усі області) ---------- */
+const MAP_TTL = 5 * 60000;
+let mapData = {}, mapAt = 0, mapBusy = false, mapSlot = null, mapSel = null;
+const mapNowSlot = () => { const p = kp(nowS()); return p.h * 2 + (p.mi >= 30 ? 1 : 0); };
+function mapMixColor(ratio) { // 0 = #FFB057 (світло є) → 1 = #3A4252 (усі без світла)
+  const r = Math.round(255 + (58 - 255) * ratio);
+  const g = Math.round(176 + (66 - 176) * ratio);
+  const b = Math.round(87 + (82 - 87) * ratio);
+  return `rgb(${r},${g},${b})`;
+}
+function mapParseQueueSpans(h) {
+  if (!h) return [];
+  const out = [];
+  for (let i = 1; i <= 24; i++) {
+    const v = String(h[i] || "yes"), a = (i - 1) * 60, t = v[0] === "m" ? "i" : "p";
+    const r = v === "no" || v === "maybe" ? [a, a + 60] : v === "first" || v === "mfirst" ? [a, a + 30] : v === "second" || v === "msecond" ? [a + 30, a + 60] : null;
+    if (!r) continue;
+    const l = out[out.length - 1];
+    if (l && l.e === r[0] && l.t === t) l.e = r[1]; else out.push({ s: r[0], e: r[1], t });
+  }
+  return out;
+}
+function mapEvalRegion(raw, dayKey, slotIdx) {
+  if (!raw || !raw.fact || !raw.fact.data) return { status: "none", off: 0, total: 0, queues: [] };
+  const meta = raw.meta || {};
+  const em = !!meta.emergency;
+  if (em) return { status: "emergency", off: 0, total: 0, attention: (raw.attention && raw.attention.text) || "", queues: [] };
+  const day = raw.fact.data[dayKey];
+  if (!day || typeof day !== "object") return { status: "none", off: 0, total: 0, queues: [] };
+  const keys = Object.keys(day).filter((k) => /^GPV\d+\.\d+$/.test(k)).sort((a, b) => {
+    const x = a.slice(3).split(".").map(Number), y = b.slice(3).split(".").map(Number);
+    return x[0] - y[0] || x[1] - y[1];
+  });
+  if (!keys.length) return { status: "none", off: 0, total: 0, queues: [] };
+  const hour = String(Math.floor(slotIdx / 2) + 1), half = slotIdx % 2; // 0 = first, 1 = second
+  let off = 0;
+  const queues = keys.map((k) => {
+    const v = String((day[k] && day[k][hour]) || "yes");
+    const isOff = v === "no" || (half === 0 && v === "first") || (half === 1 && v === "second");
+    const isMaybe = v === "maybe" || (half === 0 && v === "mfirst") || (half === 1 && v === "msecond");
+    if (isOff) off++;
+    return { k, isOff, isMaybe, spans: mapParseQueueSpans(day[k]) };
+  });
+  return { status: "ok", off, total: keys.length, queues, fallback: !!meta.fallback };
+}
+async function mapLoad(force) {
+  if (!window.UA_MAP) return;
+  if (mapSlot === null) mapSlot = mapNowSlot();
+  if (!force && mapAt && Date.now() - mapAt < MAP_TTL) { mapRender(); return; }
+  if (mapBusy) return;
+  mapBusy = true;
+  mapRender();
+  const ids = [...new Set(window.UA_MAP.map((x) => x.r).filter(Boolean))];
+  await Promise.all(ids.map(async (id) => {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/${encodeURIComponent(id)}.json`);
+      if (r.ok) mapData[id] = await r.json();
+    } catch (e) {}
+  }));
+  mapAt = Date.now();
+  mapBusy = false;
+  mapRender();
+}
+function mapRender() {
+  if (!window.UA_MAP) return;
+  const p = kp(nowS());
+  const t0 = String(kMid(p.y, p.m, p.d)), t1 = String(kMid(p.y, p.m, p.d + 1));
+  const hasTom = Object.values(mapData).some((d) => d && d.fact && d.fact.data && d.fact.data[t1] && !(d.meta && d.meta.emergency));
+  const sl = $("mapSlider");
+  sl.max = hasTom ? "95" : "47";
+  if (mapSlot === null) mapSlot = mapNowSlot();
+  if (mapSlot > +sl.max) mapSlot = +sl.max;
+  sl.value = String(mapSlot);
+  const isTom = mapSlot >= 48, slotInDay = mapSlot % 48, dayKey = isTom ? t1 : t0;
+  const hh = pad(Math.floor(slotInDay / 2)), mm = slotInDay % 2 ? "30" : "00";
+  const timeTxt = `${isTom ? "завтра" : "сьогодні"} ${hh}:${mm}`;
+  $("mapTime").textContent = timeTxt;
+  $("mapNow").classList.toggle("on", mapSlot === mapNowSlot());
+
+  let totOff = 0, totQ = 0, activeRegs = 0, emRegs = [];
+  const evals = {};
+  for (const reg of window.UA_MAP) {
+    const ev = reg.r ? mapEvalRegion(mapData[reg.r], dayKey, slotInDay) : { status: "none", off: 0, total: 0, queues: [] };
+    evals[reg.k] = ev;
+    if (ev.status === "ok") { totOff += ev.off; totQ += ev.total; if (ev.off > 0) activeRegs++; }
+    else if (ev.status === "emergency") emRegs.push(reg.n);
+  }
+
+  if (mapBusy && !Object.keys(mapData).length) {
+    $("mapHead").textContent = "Завантаження…";
+    $("mapHeadSub").textContent = "";
+  } else {
+    $("mapHead").textContent = totQ ? `${totOff} з ${totQ}` : "Немає планових графіків";
+    $("mapHeadSub").textContent = totQ
+      ? `черг без світла в ${activeRegs} ${plural(activeRegs, "області", "областях", "областях")} · ${timeTxt}`
+      : timeTxt;
+    $("mapSub").textContent = emRegs.length
+      ? `⚠️ Екстрені відключення: ${emRegs.join(", ")}`
+      : "Дані обленерго з outage-data-ua · посуньте час унизу, щоб подивитися вечір чи завтра";
+  }
+
+  // SVG карта
+  const svg = $("uaMap");
+  const svgHtml = window.UA_MAP.map((reg) => {
+    const ev = evals[reg.k];
+    const fill = ev.status === "emergency" ? "#FF6B5E"
+      : ev.status === "ok" ? mapMixColor(ev.total ? ev.off / ev.total : 0)
+      : "#212735";
+    const cls = `${reg.r === C.region ? "me " : ""}${mapSel === reg.k ? "sel" : ""}`.trim();
+    const tip = ev.status === "emergency" ? `${reg.n}: екстрені відключення`
+      : ev.status === "ok" ? `${reg.n}: ${ev.off} з ${ev.total} черг без світла`
+      : `${reg.n}: графік не опубліковано`;
+    return `<path d="${reg.d}" fill="${fill}" data-k="${reg.k}"${cls ? ` class="${cls}"` : ""}><title>${tip}</title></path>`;
+  }).join("");
+  if (svg._h !== svgHtml) {
+    svg.innerHTML = svgHtml; svg._h = svgHtml;
+    svg.querySelectorAll("path").forEach((el) => {
+      el.onmouseenter = () => {
+        const reg = window.UA_MAP.find((x) => x.k === el.dataset.k), ev = evals[el.dataset.k];
+        if (!reg) return;
+        $("mapTip").hidden = false;
+        $("mapTip").textContent = ev.status === "emergency" ? `${reg.n} · екстрені відключення`
+          : ev.status === "ok" ? `${reg.n} · ${ev.off} з ${ev.total} черг без світла`
+          : `${reg.n} · графік не опубліковано`;
+      };
+      el.onmouseleave = () => { $("mapTip").hidden = true; };
+      el.onclick = () => {
+        mapSel = mapSel === el.dataset.k ? null : el.dataset.k;
+        mapRender();
+        const row = document.querySelector(`.reg-item[data-k="${el.dataset.k}"]`);
+        if (row && mapSel) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+    });
+  }
+
+  // Список «По областях»
+  const rows = window.UA_MAP.filter((x) => x.r).sort((a, b) => {
+    const ea = evals[a.k], eb = evals[b.k];
+    const rank = (e) => (e.status === "emergency" ? 3 : e.status === "ok" ? (e.off > 0 ? 2 : 1) : 0);
+    if (rank(eb) !== rank(ea)) return rank(eb) - rank(ea);
+    if (ea.status === "ok" && eb.status === "ok") {
+      const ra = ea.off / (ea.total || 1), rb = eb.off / (eb.total || 1);
+      if (rb !== ra) return rb - ra;
+    }
+    return a.n.localeCompare(b.n, "uk");
+  });
+  $("regSub").textContent = `${timeTxt} · натисніть область, щоб побачити черги`;
+  const listHtml = rows.map((reg) => {
+    const ev = evals[reg.k];
+    const isMe = reg.r === C.region;
+    const isOpen = mapSel === reg.k;
+    let right = "графік не опубліковано", rcls = "", bar = "";
+    if (ev.status === "emergency") {
+      right = "екстрені відключення"; rcls = " em";
+      bar = `<i class="em" style="width:100%"></i>`;
+    } else if (ev.status === "ok") {
+      right = ev.off ? `${ev.off} з ${ev.total} черг` : `усі ${ev.total} зі світлом`;
+      rcls = ev.off ? "" : " ok";
+      const pOff = (ev.off / (ev.total || 1)) * 100;
+      bar = `<i class="off" style="width:${pOff.toFixed(1)}%"></i><i class="on" style="width:${(100 - pOff).toFixed(1)}%"></i>`;
+    }
+    let det = "";
+    if (isOpen) {
+      if (ev.status === "emergency") {
+        det = `<div>⚠️ ${ev.attention || "Діють екстрені відключення. Плановий графік не застосовується."}</div>`;
+      } else if (ev.status === "ok") {
+        det = ev.queues.map((q) => {
+          const pl = q.spans.filter((x) => x.t === "p");
+          const hrs = pl.length ? pl.map((x) => `${hmm(x.s)}–${x.e >= 1440 ? "24:00" : hmm(x.e)}`).join(", ") : "без відключень";
+          const col = q.isOff ? "#FF6B5E" : q.isMaybe ? "#8C94A6" : "#FFB057";
+          return `<div class="reg-q"><span><i class="qd" style="background:${col}"></i><b>${q.k.replace("GPV", "")}</b></span><span>${hrs}</span><a href="${location.pathname}?r=${encodeURIComponent(reg.r)}&q=${q.k.slice(3)}">Відкрити →</a></div>`;
+        }).join("");
+      } else {
+        det = `<div>Для цієї області графік на ${isTom ? "завтра" : "сьогодні"} ще не опубліковано.</div>`;
+      }
+    }
+    return `<div class="reg-item" data-k="${reg.k}"><button class="reg-btn" data-rk="${reg.k}" type="button"><div class="reg-top"><b>${reg.n}${isMe ? " ★" : ""}</b><span class="${rcls}">${right}</span></div><div class="reg-bar">${bar}</div></button><div class="reg-det"${isOpen ? "" : " hidden"}>${det}</div></div>`;
+  }).join("");
+  const rl = $("regList");
+  if (rl._h !== listHtml) {
+    rl.innerHTML = listHtml; rl._h = listHtml;
+    rl.querySelectorAll(".reg-btn").forEach((b) => (b.onclick = () => {
+      mapSel = mapSel === b.dataset.rk ? null : b.dataset.rk;
+      mapRender();
+    }));
+  }
+}
+$("mapSlider").oninput = () => { mapSlot = +$("mapSlider").value; mapRender(); };
+$("mapNow").onclick = () => { mapSlot = mapNowSlot(); mapRender(); };
+
 $("bG").onclick = () => gpOpen($("gp").hidden);
 $("bHome").onclick = () => setView("home");
+$("mapBtn").onclick = () => setView("map");
 $("menuBtn").onclick = () => setDrawer($("drawer").hidden);
 $("drawerClose").onclick = $("drawerBg").onclick = () => setDrawer(false);
 document.querySelectorAll("#dnav button").forEach((b) => (b.onclick = () => setView(b.dataset.v)));
