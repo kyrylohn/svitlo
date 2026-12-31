@@ -171,6 +171,7 @@ canvas.uamap{width:100%;height:auto;display:block;aspect-ratio:600/400;cursor:po
 .bar .now{width:3px;margin-left:-1.5px;background:#DADDE2}
 .bar .g,.strip .g{inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),rgba(30,36,48,.55) calc(12.5% - 1px) 12.5%)}
 .bar.none{background:#1A1F29}
+.bar.em-bar{background:repeating-linear-gradient(135deg,rgba(255,176,87,.55) 0 6px,#141922 6px 12px)}
 .scale{position:relative;height:18px;margin-top:6px;font-size:12px;color:#8C94A6}
 .scale span{position:absolute;transform:translateX(-50%)}
 .scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}
@@ -846,20 +847,22 @@ function sched(now) {
   const hasSpans = Array.isArray(spans) && spans.length > 0;
   if (!waitDay && Array.isArray(spans) && (!emDay || hasSpans)) {
     const listSp = spans.filter((x) => (emDay ? (x.t === "p" || x.t === "i") : x.t === "p")).sort((a, b) => a.s - b.s);
-    const clsSeg = emDay ? "i" : "p";
-    for (const x of listSp) { html += `<i class="${x.t === "i" ? "i" : clsSeg}" style="left:${pct(x.s)};width:${pct(x.e - x.s)}"></i>`; sum += x.e - x.s; }
-    const emChip = emDay ? `<span class="chip em">⚠️ Діють аварійні відключення — графік нижче ймовірний</span>` : "";
+    // При аварійних: фон смуги — коса штриховка (ймовірні включення), а самі відключення — темні (.p)
+    for (const x of listSp) { html += `<i class="p" style="left:${pct(x.s)};width:${pct(x.e - x.s)}"></i>`; sum += x.e - x.s; }
+    const emChip = emDay ? `<span class="chip em">⚠️ Діють аварійні — включення за графіком ймовірні</span>` : "";
     chips = emChip + (listSp.length
       ? listSp.map((x) => {
           const isPast = !schedDay && x.e <= nowM, isNow = !schedDay && x.s <= nowM && nowM < x.e;
           const cls = isNow ? " now" : isPast ? " past" : "";
-          const probTag = emDay || x.t === "i" ? " · ймовірне" : "";
+          const probTag = emDay || x.t === "i" ? " · орієнтовно" : "";
           return `<span class="chip${cls}">${hmm(x.s)}–${x.e >= 1440 ? "24:00" : hmm(x.e)}<small>${dur((x.e - x.s) * 60)}${isNow ? " · зараз" : probTag}</small></span>`;
         }).join("")
       : `<span class="chip ok">Відключень за графіком немає</span>`);
     bar.classList.remove("none");
+    bar.classList.toggle("em-bar", emDay);
   } else {
     bar.classList.add("none");
+    bar.classList.remove("em-bar");
     if (emDay && !schedDay && hasSensor()) {
       for (const x of journal()) {
         const a = Math.max(0, (x.s - t0) / 60), b = Math.min(1440, (x.e - t0) / 60);
