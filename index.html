@@ -165,6 +165,7 @@ canvas.uamap{width:100%;height:auto;display:block;aspect-ratio:600/400;cursor:po
 .bar{position:relative;height:44px;border-radius:12px;background:rgba(255,176,87,.88);overflow:hidden;margin-top:12px}
 .bar i,.strip i{position:absolute;top:0;bottom:0}
 .bar .p{background:#141922}
+.bar .i{background:repeating-linear-gradient(135deg,#141922 0 6px,rgba(255,176,87,.32) 6px 10px)}
 .bar .x{background:repeating-linear-gradient(135deg,#141922 0 6px,rgba(255,107,94,.45) 6px 8px)}
 .bar .past{left:0;background:rgba(30,36,48,.45)}
 .bar .now{width:3px;margin-left:-1.5px;background:#DADDE2}
@@ -601,12 +602,11 @@ function odParse(c) {
   const meta = (c && c.meta) || {};
   const em = !!meta.emergency, fb = !!meta.fallback;
   const day = (t0) => {
-    if (em || fb) return null;
     const h = (data[String(t0)] || {})[C.groupKey];
     if (!h) return null;
     const out = [];
     for (let i = 1; i <= 24; i++) {
-      const v = String(h[i] || "yes"), a = (i - 1) * 60, t = v[0] === "m" ? "i" : "p";
+      const v = String(h[i] || "yes"), a = (i - 1) * 60, t = (v[0] === "m" || em || fb) ? "i" : "p";
       const r = v === "no" || v === "maybe" ? [a, a + 60] : v === "first" || v === "mfirst" ? [a, a + 30] : v === "second" || v === "msecond" ? [a + 30, a + 60] : null;
       if (!r) continue;
       const l = out[out.length - 1];
@@ -843,27 +843,30 @@ function sched(now) {
   const bar = $("sBar"), pct = (m) => `${((m / 1440) * 100).toFixed(3)}%`;
   const nowM = (now - t0) / 60;
   let html = "", chips = "", sum = 0;
-  if (!emDay && !waitDay && Array.isArray(spans)) {
-    const pl = spans.filter((x) => x.t === "p").sort((a, b) => a.s - b.s);
-    for (const x of pl) { html += `<i class="p" style="left:${pct(x.s)};width:${pct(x.e - x.s)}"></i>`; sum += x.e - x.s; }
-    chips = pl.length
-      ? pl.map((x) => {
+  const hasSpans = Array.isArray(spans) && spans.length > 0;
+  if (!waitDay && Array.isArray(spans) && (!emDay || hasSpans)) {
+    const listSp = spans.filter((x) => (emDay ? (x.t === "p" || x.t === "i") : x.t === "p")).sort((a, b) => a.s - b.s);
+    const clsSeg = emDay ? "i" : "p";
+    for (const x of listSp) { html += `<i class="${x.t === "i" ? "i" : clsSeg}" style="left:${pct(x.s)};width:${pct(x.e - x.s)}"></i>`; sum += x.e - x.s; }
+    const emChip = emDay ? `<span class="chip em">⚠️ Діють аварійні відключення — графік нижче ймовірний</span>` : "";
+    chips = emChip + (listSp.length
+      ? listSp.map((x) => {
           const isPast = !schedDay && x.e <= nowM, isNow = !schedDay && x.s <= nowM && nowM < x.e;
           const cls = isNow ? " now" : isPast ? " past" : "";
-          return `<span class="chip${cls}">${hmm(x.s)}–${x.e >= 1440 ? "24:00" : hmm(x.e)}<small>${dur((x.e - x.s) * 60)}${isNow ? " · зараз" : ""}</small></span>`;
+          const probTag = emDay || x.t === "i" ? " · ймовірне" : "";
+          return `<span class="chip${cls}">${hmm(x.s)}–${x.e >= 1440 ? "24:00" : hmm(x.e)}<small>${dur((x.e - x.s) * 60)}${isNow ? " · зараз" : probTag}</small></span>`;
         }).join("")
-      : `<span class="chip ok">Відключень за графіком немає</span>`;
+      : `<span class="chip ok">Відключень за графіком немає</span>`);
     bar.classList.remove("none");
   } else {
     bar.classList.add("none");
-    // При екстрених сьогодні показуємо на смузі фактичні відключення з журналу
     if (emDay && !schedDay && hasSensor()) {
       for (const x of journal()) {
         const a = Math.max(0, (x.s - t0) / 60), b = Math.min(1440, (x.e - t0) / 60);
         if (b > a) html += `<i class="x" style="left:${pct(a)};width:${pct(Math.max(b - a, 14))}"></i>`;
       }
     }
-    const msg = emDay ? "⚠️ Графік не діє — екстрені відключення" : g.noGroup ? `Черги ${C.groupKey} немає у даних регіону` : schedDay ? "Графік на завтра ще не оприлюднено" : "Немає даних графіка";
+    const msg = emDay ? "⚠️ Діють аварійні відключення" : g.noGroup ? `Черги ${C.groupKey} немає у даних регіону` : schedDay ? "Графік на завтра ще не оприлюднено" : "Немає даних графіка";
     chips = `<span class="chip ${emDay ? "em" : "mute"}">${msg}</span>`;
   }
   // екстрене зараз: від зникнення світла до часу з Аварійки
@@ -883,7 +886,7 @@ function sched(now) {
   }
   bar.innerHTML = html + '<i class="g"></i>';
   setHTML($("sChips"), chips);
-  $("sSum").textContent = !emDay && !waitDay && Array.isArray(spans) && sum ? `без світла ${dur(sum * 60)}` : emDay ? "плановий графік не діє" : "";
+  $("sSum").textContent = sum ? `${emDay ? "орієнтовно" : "без світла"} ${dur(sum * 60)}` : emDay ? "аварійні відключення" : "";
   $("sAv").textContent = avTxt;
   const vs = $("vs");
   vs.hidden = !!schedDay || !hasSensor();
