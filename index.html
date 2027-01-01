@@ -607,7 +607,7 @@ function odParse(c) {
     if (!h) return null;
     const out = [];
     for (let i = 1; i <= 24; i++) {
-      const v = String(h[i] || "yes"), a = (i - 1) * 60, t = (v[0] === "m" || em || fb) ? "i" : "p";
+      const v = String(h[i] || "yes"), a = (i - 1) * 60, t = (v[0] === "m" || em) ? "i" : "p";
       const r = v === "no" || v === "maybe" ? [a, a + 60] : v === "first" || v === "mfirst" ? [a, a + 30] : v === "second" || v === "msecond" ? [a + 30, a + 60] : null;
       if (!r) continue;
       const l = out[out.length - 1];

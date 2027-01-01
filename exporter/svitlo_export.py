@@ -166,7 +166,7 @@ class Schedule:
 
     def days(self, group_key, today):
         """Повертає (today_spans|None, tomorrow_spans|None) для дат Києва."""
-        if self.emergency or self.fallback:
+        if self.emergency:
             return None, None
         out = []
         for d in (today, today + timedelta(days=1)):
